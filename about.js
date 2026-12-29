@@ -51,7 +51,7 @@ const ispEvents = [
   ["23 Februari 2019", "Seminar dan talkshow Investpreneur", "Bagian dari Konferensi Nasional Komunitas Investor Saham Pemula di Semarang, bersama Nicky Hogan dan BEI Jawa Tengah 1.", "BINUS", "https://accounting.binus.ac.id/2019/02/28/seminar-dan-talkshow-investpreneur-dengan-komunitas-isp/"],
 ];
 // Strategic partner yang sedang berjalan. Tanpa berkas logo, namanya tampil sebagai teks.
-const ispStrategic = [["Kiwoom Sekuritas"], ["Ajaib Sekuritas", "ajaib"]];
+const ispStrategic = [["Kiwoom Sekuritas", "kiwoom"], ["Ajaib Sekuritas", "ajaib"]];
 const ispPartners = [
   ["kemenkeu", "Kementerian Keuangan Republik Indonesia"], ["ojk", "Otoritas Jasa Keuangan"], ["idx", "Bursa Efek Indonesia"],
   ["idclear", "IDClear, Kliring Penjaminan Efek Indonesia"], ["idx-islamic", "IDX Islamic"], ["djppr", "DJPPR"],
