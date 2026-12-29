@@ -50,11 +50,13 @@ const ispEvents = [
   ["April 2026", "Edukasi dan kopdar ISP Semarang", "Sesi tentang aksi korporasi dan analisis fundamental, dilanjutkan dua kali kopdar regional.", "Harian Cendekia", "https://www.hariancendekia.com/2026/04/rio-ardie-fernando-dorong-literasi-investasi-di-pasar-modal-lewat-investor-saham-pemula-regional-semarang.html"],
   ["23 Februari 2019", "Seminar dan talkshow Investpreneur", "Bagian dari Konferensi Nasional Komunitas Investor Saham Pemula di Semarang, bersama Nicky Hogan dan BEI Jawa Tengah 1.", "BINUS", "https://accounting.binus.ac.id/2019/02/28/seminar-dan-talkshow-investpreneur-dengan-komunitas-isp/"],
 ];
+// Strategic partner yang sedang berjalan. Tanpa berkas logo, namanya tampil sebagai teks.
+const ispStrategic = [["Kiwoom Sekuritas"], ["Ajaib Sekuritas", "ajaib"]];
 const ispPartners = [
   ["kemenkeu", "Kementerian Keuangan Republik Indonesia"], ["ojk", "Otoritas Jasa Keuangan"], ["idx", "Bursa Efek Indonesia"],
   ["idclear", "IDClear, Kliring Penjaminan Efek Indonesia"], ["idx-islamic", "IDX Islamic"], ["djppr", "DJPPR"],
   ["dsn-mui", "Dewan Syariah Nasional Majelis Ulama Indonesia"], ["baznas", "Badan Amil Zakat Nasional"], ["pegadaian", "Pegadaian"],
-  ["ajaib", "Ajaib"], ["ipot", "IPOT"], ["bca-sekuritas", "BCA Sekuritas"], ["bni-sekuritas", "BNI Sekuritas"],
+  ["ipot", "IPOT"], ["bca-sekuritas", "BCA Sekuritas"], ["bni-sekuritas", "BNI Sekuritas"],
   ["mirae-asset", "Mirae Asset Sekuritas"], ["lotus", "Lotus Andalan Sekuritas"], ["hp-sekuritas", "HP Sekuritas"],
   ["profindo", "Profindo Sekuritas Indonesia"], ["cgs-cimb", "CGS-CIMB Sekuritas Indonesia"],
   ["korea-investment", "Korea Investment & Sekuritas Indonesia"], ["ciptadana", "Ciptadana Sekuritas Asia"],
@@ -94,6 +96,8 @@ const peopleHTML = (rows, cls) =>
     .join("")}</ul>`;
 const timelineHTML = (rows) =>
   `<ol class="timeline">${rows.map(([when, title, text, src, url]) => `<li><span>${when}</span><div><h3>${title}</h3><p>${text}</p>${citeLink(src, url)}</div></li>`).join("")}</ol>`;
+const strategicHTML = () =>
+  `<ul class="strategic">${ispStrategic.map(([name, img]) => `<li>${img ? `<img src="partner-${img}.webp" alt="${name}">` : `<b>${name}</b>`}</li>`).join("")}</ul>`;
 const headingHTML = (title, text = "") =>
   `<div class="section-heading"><h2>${title}</h2>${text ? `<p>${text}</p>` : ""}</div>`;
 
@@ -119,6 +123,7 @@ function aboutPage() {
     <small class="data-note">Data ISP per November 2026.</small>
     <p class="contact-line">Pertanyaan atau kerja sama: <a href="mailto:${ispEmail}">${ispEmail}</a></p>
   </section>
+  <section class="public-inner" id="strategic-partner">${headingHTML("Strategic partner")}${strategicHTML()}</section>
   <section class="public-inner" id="partner">${headingHTML("Partner ISP")}
     <ul class="partners">${ispPartners.map(([img, name]) => `<li><img src="partner-${img}.webp" alt="${name}" title="${name}" loading="lazy"></li>`).join("")}</ul>
   </section>`;
