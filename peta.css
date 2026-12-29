@@ -1,0 +1,54 @@
+/* Peta Indonesia dengan lokasi ISP */
+.peta { margin-top: 30px; }
+.peta-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.peta-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.real .peta-chips button { flex: none; min-height: 44px; padding: 0 15px; border: 1px solid #aacfd2; border-radius: 10px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; }
+.real .peta-chips button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.real #petaPause { flex: none; min-height: 44px; background: none; border: 0; padding: 0 6px; font-size: 14px; font-weight: 700; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
+.real #petaPause[hidden] { display: none; }
+.peta-view { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; background: #c3e0e3; }
+#petaSvg { display: block; width: 100%; aspect-ratio: 950 / 385; }
+.p-near { fill: #d9eae9; }
+.p-land { fill: #fff; stroke: var(--teal); stroke-width: calc(1px * var(--u, 1)); stroke-linejoin: round; }
+.peta:not(.go) .p-land { fill-opacity: 0; stroke-opacity: 0; }
+.go .p-land { animation: p-fill 1.6s both; }
+@keyframes p-fill {
+  0% { fill-opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  55% { fill-opacity: 0; }
+  99% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  100% { fill-opacity: 1; stroke-dasharray: none; }
+}
+.p-dot { cursor: pointer; transition: opacity 0.3s; }
+.p-dot.off { opacity: 0.18; }
+.p-dot circle { r: calc(1px * var(--s) * var(--u, 1)); }
+.p-core { --s: 3.2; fill: #5b97a8; }
+.own .p-core { --s: 5.2; fill: var(--teal); stroke: #fff; stroke-width: calc(1.5px * var(--u, 1)); }
+.open .p-core { fill: #c85f0a; }
+.p-hit { --s: 11; fill: transparent; }
+.p-ring { --s: 14; fill: #c85f0a; opacity: 0; }
+.peta:not(.go) .p-core { opacity: 0; }
+.go .p-core { animation: p-drop 0.55s var(--t) cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards; }
+@keyframes p-drop { from { transform: translateY(calc(-26px * var(--u, 1))); opacity: 0; } }
+.go .p-ring { animation: p-ping 2.4s var(--t) ease-out infinite; }
+@keyframes p-ping { from { transform: scale(0.3); opacity: 0.55; } 75%, to { transform: scale(1); opacity: 0; } }
+.paused .p-ring { animation-play-state: paused; }
+#petaNama { position: absolute; inset: 0; pointer-events: none; }
+#petaNama span { position: absolute; white-space: nowrap; font-size: 13px; line-height: 1.2; font-weight: 600; color: #35596a; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; animation: p-name 0.35s both; }
+#petaNama .own { font-weight: 800; color: var(--navy); }
+@keyframes p-name { from { opacity: 0; } }
+.peta-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; margin-top: 10px; font-size: 14px; color: #456072; min-height: 44px; }
+.peta-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; }
+.peta-foot li { display: flex; align-items: center; gap: 8px; }
+.peta-foot i { width: 8px; height: 8px; border-radius: 50%; background: #5b97a8; }
+.peta-foot .own { width: 12px; height: 12px; background: var(--teal); }
+.peta-foot .open { background: #c85f0a; }
+.isp-public .peta-foot p { margin: 0; font-size: 14px; color: #456072; }
+.real .isp-public .peta-foot .portal-btn { display: inline; padding: 0; }
+@media (max-width: 700px) {
+  #petaSvg { aspect-ratio: 3 / 2; }
+  #petaNama span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go .p-land, .go .p-core, .go .p-ring, #petaNama span { animation: none; }
+}
+.peta + .region-grid { margin-top: 28px; }

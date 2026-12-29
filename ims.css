@@ -1,0 +1,372 @@
+/* IMS extends the regional palette and original layout. */
+.portal header {
+  padding: 14px max(4%, calc((100% - 1160px) / 2));
+  gap: 14px;
+}
+.portal section {
+  max-width: 1240px;
+  padding: 32px 4% 56px;
+}
+.real .portal .brand {
+  margin: 0;
+  width: 108px;
+}
+.real .portal header .row.wrap,
+.real .workspace .title .row.wrap,
+.real .portal .filters {
+  margin-top: 0;
+}
+.portal nav {
+  margin-right: auto;
+  margin-left: 26px;
+}
+.portal .link,
+.workspace .link,
+dialog .link {
+  color: #086582;
+}
+.careers {
+  background: #092f44;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 44px;
+}
+.careers h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.careers strong {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #82dfd5;
+}
+.careers p {
+  max-width: 495px;
+  font-size: 16px;
+  color: #d2e7ee;
+}
+.careers button {
+  margin-top: 22px;
+  color: #08415a;
+  border: none;
+}
+.careers > svg {
+  width: 30%;
+  margin-right: 2%;
+}
+.portal .notice {
+  margin-top: 32px;
+}
+.portal h2 {
+  font-size: 20px;
+}
+.empty {
+  text-align: center;
+  padding: 56px 18px !important;
+}
+.empty svg {
+  color: #17758d;
+  margin-bottom: 10px;
+}
+.opening {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.opening button {
+  margin-top: auto;
+  width: 100%;
+}
+.opening p {
+  margin: 0;
+}
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.tag,
+.tone0 {
+  --fg: #056078;
+  --bg: #e3f3f8;
+}
+.tone1 {
+  --fg: #255cbe;
+  --bg: #e7efff;
+}
+.green,
+.tone2 {
+  --fg: #087565;
+  --bg: #e4f8ef;
+}
+.grey {
+  --fg: #52647b;
+  --bg: #edf1f7;
+}
+.tone3 {
+  --fg: #925403;
+  --bg: #fff3d9;
+}
+.icon {
+  background: var(--bg);
+  color: var(--fg);
+}
+.real .chips .tag {
+  white-space: normal;
+}
+.real .primary:hover,
+.confirm:hover {
+  background: #064a61;
+}
+.real .confirm {
+  color: white;
+  background: #087565;
+}
+.real .filters select,
+.real .filters input {
+  max-width: 100%;
+}
+.real .filters .search {
+  flex: 1;
+  min-width: min(100%, 230px);
+}
+.real .filters select {
+  max-width: min(100%, 230px);
+}
+.real .shelf {
+  max-height: 250px;
+  overflow: auto;
+  margin-top: 13px;
+}
+.real .shelf .rank {
+  padding: 6px 0;
+}
+.real .workspace .stat {
+  cursor: pointer;
+}
+.real .workspace .stat:hover {
+  background: #fcffff;
+  border-color: #90c5d4;
+}
+.real .workspace .title h1 {
+  line-height: 1.25;
+}
+.real .workspace .table td {
+  padding: 13px 16px;
+}
+.real .workspace .table th {
+  padding: 14px 16px;
+}
+.real .workspace .table .link {
+  padding: 5px;
+}
+.real .workspace img.avatar {
+  object-fit: cover;
+}
+.real .workspace .row.wrap.tabs button {
+  white-space: normal;
+}
+.real .workspace .tabs .on {
+  color: #00627e;
+  background: #e5f4f7;
+  border-color: #c5e3ec;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #086582;
+}
+ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+dialog {
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog.wide {
+  width: 760px;
+}
+dialog .form {
+  margin-top: 10px;
+  min-width: 0;
+}
+dialog .form > *,
+dialog label,
+dialog input,
+dialog select,
+dialog .pair > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+dialog .form .check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+dialog .check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+dialog textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+dialog .prose,
+.workspace .prose {
+  font-size: 14px;
+  margin: 5px 0;
+}
+dialog button {
+  white-space: normal;
+}
+dialog .table {
+  margin-top: 0;
+}
+dialog .portrait {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.pair,
+.slot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.slot {
+  grid-template-columns: 2fr 2fr 1fr auto;
+  align-items: end;
+  margin-bottom: 10px;
+}
+.info,
+.receipt {
+  background: #edf6f8;
+  padding: 16px;
+  border-radius: 10px;
+}
+.receipt {
+  font-size: 16px;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+#issue {
+  padding: 12px;
+  background: #fff0f1;
+  color: #a72132;
+  margin-top: 12px;
+  border-radius: 9px;
+}
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid #46a8b7;
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+#toast {
+  width: max-content;
+  max-width: 90%;
+}
+@media (max-width: 880px) {
+  .portal nav {
+    margin: 0;
+    order: 3;
+    width: 100%;
+    border-top: 1px solid #e2e7f0;
+    padding-top: 8px;
+  }
+  .careers {
+    padding: 28px;
+  }
+  .careers > svg {
+    width: 24%;
+  }
+  .real .portal .brand {
+    width: 90px;
+  }
+  .real .workspace .title {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  .pair,
+  .slot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog {
+    padding: 18px;
+  }
+  .slot {
+    background: #f4f7fb;
+    padding: 14px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+  .careers {
+    padding: 24px;
+  }
+  .careers > svg {
+    display: none;
+  }
+  .careers p {
+    font-size: 14px;
+  }
+  .portal section {
+    padding-top: 18px;
+  }
+  .real .portal header {
+    padding: 10px 4%;
+    gap: 8px;
+  }
+  .real .portal header .primary {
+    padding: 9px;
+  }
+  .real .portal .brand {
+    width: 75px;
+  }
+  .real .filters > * {
+    flex: 1;
+  }
+  .real .filters select {
+    max-width: 100%;
+  }
+  .real .portal .filters {
+    width: 100%;
+  }
+  .portal .notice {
+    margin-top: 20px;
+  }
+  .real .workspace .title .row.wrap {
+    gap: 5px;
+  }
+  .real .workspace .title button {
+    white-space: normal;
+  }
+  .real .workspace .stat small {
+    white-space: normal;
+  }
+  .real .workspace .table td {
+    padding: 12px;
+  }
+  .real .workspace .stat .row {
+    white-space: normal;
+  }
+  .real .workspace .stat .icon {
+    flex-shrink: 0;
+  }
+}
