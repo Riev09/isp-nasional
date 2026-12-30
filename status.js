@@ -70,7 +70,7 @@ function downloadReceipt() {
 function trackPage() {
   $("landing").innerHTML = `<div class="st"><div class="st-top"><div class="h-in">
     <div class="st-lead"><h1>Cek status pendaftaran</h1><p>Lihat tahap seleksimu, jadwal wawancara, dan apa yang perlu kamu siapkan.</p></div>
-    <div class="st-card"><form class="form" onsubmit="lookup(event)"><p>Versi simulasi. Isi email dan kode apa saja untuk melihat contoh hasilnya.</p><p id="trackIssue" role="alert" hidden></p>${field("Email pendaftaran", "email", "", "email", 'required autocomplete="email"')}<label>Kode pribadi<input name="code" required autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="80"><small>Kode lengkap dari halaman konfirmasi, contohnya JOG-015-30-K7MP. Huruf kecil dan tanda hubung tidak masalah.</small></label><button class="primary">Lihat status</button></form></div>
+    <div class="st-card"><form class="form" onsubmit="lookup(event)"><p>Versi simulasi. Isi email dan kode apa saja untuk melihat contoh hasilnya.</p><p id="trackIssue" role="alert" hidden></p>${field("Email pendaftaran", "email", "", "email", 'required autocomplete="email"')}<label>Kode pribadi<input name="code" required autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="80"><small>Kode lengkap dari halaman konfirmasi, contohnya JOG-015-30-K7MP. Huruf kecil dan tanda hubung tidak masalah.</small><small>Peserta event memakai kode tiket yang diawali EVT.</small></label><button class="primary">Lihat status</button></form></div>
   </div></div><div class="h-in st-help"><div><h2>Kode hilang?</h2><p>Kode tidak bisa dikirim ulang otomatis. Hubungi pengurus regional tempat kamu mendaftar.</p></div><div><h2>Belum mendaftar?</h2><p>Lihat regional yang sedang membuka pendaftaran.</p>${pb("Lihat rekrutmen " + ic(16, 16), "showRecruitment()", "text-action")}</div><div><h2>Mendaftar lebih dari sekali?</h2><p>Setiap pendaftaran punya kode sendiri. Pakai kode dari rekrutmen yang ingin kamu cek.</p></div></div></div>`;
 }
 async function lookup(event) {
@@ -81,7 +81,10 @@ async function lookup(event) {
   btn.disabled = true;
   issue.hidden = true;
   try {
-    $("landing").innerHTML = statusPage(await api("status", formValues(f)));
+    const d = formValues(f);
+    // Kode event diawali EVT, kode rekrutmen diawali kode regional.
+    if (/^\s*evt/i.test(d.code)) return await openTicket(d);
+    $("landing").innerHTML = statusPage(await api("status", d));
     scrollTo(0, 0);
   } catch (e) {
     issue.textContent =

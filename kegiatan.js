@@ -30,7 +30,7 @@ const photoGrid = (o) =>
     ? `<div class="r-photos">${o.images.map((x, n) => `<button type="button" aria-label="Perbesar foto ${n + 1}" onclick="bigPhoto(${o.id},${n})"><img src="${esc(imageURL(x, true))}" alt="${esc(x.caption || o.t)}" loading="lazy"></button>`).join("")}</div>`
     : "";
 const eventRow = (o) =>
-  `<li><time datetime="${o.day}">${humanDate(o.day)}</time><div><h3>${esc(o.t)}${contoh()}</h3>${photoGrid(o)}</div></li>`;
+  `<li><time datetime="${o.day}">${humanDate(o.day)}</time><div><h3>${esc(o.t)}${contoh()}</h3>${joinButton(o)}${photoGrid(o)}</div></li>`;
 function showRegion(i) {
   regionShown = i;
   publicView = -1;

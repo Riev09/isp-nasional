@@ -308,7 +308,9 @@ async function route() {
     inside = hash === "regional" || hash.startsWith("regional/");
   if (inside && site.role) {
     if (!ims.role) await load();
-    return dash(Math.max(0, dashRoutes.indexOf(hash.slice(9))));
+    const [page, id] = hash.slice(9).split("/");
+    deskEvent = page === "kegiatan" ? +id || 0 : 0;
+    return dash(Math.max(0, dashRoutes.indexOf(page)));
   }
   if (!document.querySelector(".isp-public")) await portal();
   if (hash.startsWith("artikel/")) return showArticle(+hash.slice(8));
@@ -316,6 +318,7 @@ async function route() {
     const i = site.regions.findIndex((n) => regionSlug(n) === hash.slice(4));
     if (i >= 0) return showRegion(i);
   }
+  if (hash.startsWith("event/") && signupOf(+hash.slice(6))) return showEvent(+hash.slice(6));
   if (hash.startsWith("daftar/") && site.openings.some((c) => c.id === +hash.slice(7))) return showApply(+hash.slice(7));
   const k = +(Object.keys(publicRoutes).find((i) => publicRoutes[i] === hash) ?? 0);
   if (k === 3 || hash === "agenda") {
@@ -508,13 +511,13 @@ function showApply(id) {
 function dash(k) {
   if (!ims.role) return loginIMS();
   const items = national
-    ? [0, 5, 12, 2, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
+    ? [0, 5, 12, 2, 3, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
     : [0, 2, 8, 9, 3, 4, 5, 6, 7, 10, ...(ims.hasArchive ? [1] : [])];
   if (!items.includes(k)) k = 0;
   box.close();
   document.body.className = "real";
   sectionB = k;
-  setHash(k ? "regional/" + dashRoutes[k] : "regional");
+  setHash(k ? "regional/" + dashRoutes[k] + (k === 3 && deskEvent ? "/" + deskEvent : "") : "regional");
   const title = national ? "ISP Nasional" : "ISP " + regionName(bIndex);
   document.title = modules[k] + " · " + title;
   const waiting = (n) => {
@@ -522,12 +525,13 @@ function dash(k) {
     return total ? `<span class="count" aria-label="${total} menunggu">${total}</span>` : "";
   };
   $("app").innerHTML =
-    `<aside id="side"><div class="spread">${brand}<button class="mobile" aria-label="Tutup menu" onclick="side.classList.remove('open')">${ic(12)}</button></div><small class="side-title">${esc(title)}</small>${items.map((i) => action(ic([0, 4, 2, 3, 4, 5, 6, 7, 13, 3, 4, 2, 4][i]) + modules[i] + waiting(i), "dash(" + i + ")", k === i ? "on" : "")).join("")}${national && ims.hasArchive ? action(ic(1) + "Arsip formulir", "openArchive()") : ""}<div class="bottom">${action(ic(8) + "Website ISP", "openPublic()")}${action(ic(17) + "Ganti kata sandi", "passwordForm()")}${action(ic(16) + "Keluar", "signOut()")}</div></aside>
+    `<aside id="side"><div class="spread">${brand}<button class="mobile" aria-label="Tutup menu" onclick="side.classList.remove('open')">${ic(12)}</button></div><small class="side-title">${esc(title)}</small>${items.map((i) => action(ic([0, 4, 2, 3, 4, 5, 6, 7, 13, 3, 4, 2, 4][i]) + modules[i] + waiting(i), "deskEvent=0;dash(" + i + ")", k === i ? "on" : "")).join("")}${national && ims.hasArchive ? action(ic(1) + "Arsip formulir", "openArchive()") : ""}<div class="bottom">${action(ic(8) + "Website ISP", "openPublic()")}${action(ic(17) + "Ganti kata sandi", "passwordForm()")}${action(ic(16) + "Keluar", "signOut()")}</div></aside>
  <main class="workspace"><header><div class="row"><button class="mobile" aria-label="Menu" onclick="side.classList.add('open')">${ic(10)}</button><b>${esc(title)}</b>${site.trial ? '<span class="tag tone3">Data simulasi</span>' : ""}</div><div class="row"><button onclick="attempt(refreshIMS)" aria-label="Muat ulang">Perbarui</button><span class="avatar hide">${national ? "AN" : ims.role[0] + "R"}</span><b class="hide">${national ? "Admin Nasional" : ims.role + " Regional"}<small>${esc(ims.user || "")}</small></b></div></header>
  <section><div class="spread title"><div><h1 id="heading">${modules[k]}</h1><p id="subheading">${["", "Arsip regional", "Direktori anggota dan riwayat jabatan", "Agenda regional", "Tulisan regional", "Buku kas regional", "Evaluasi regional", "Komisi regional", "Pendaftaran dan seleksi pengurus", "Masa bakti, divisi, dan jabatan", "500 aktivitas terakhir · WIB", "Siapa saja yang bisa masuk dashboard", "Artikel, kegiatan, dan transaksi dari semua regional"][k]}</p></div><div class="row wrap" id="actions"></div></div><div id="panel"></div></section></main>`;
   const panel = $("panel");
   if (k === 0) overviewIMS();
   else if (k === 2) memberPage();
+  else if (k === 3) eventsPage();
   else if (k === 5) cashPage();
   else if (k === 8) recruitPage();
   else if (k === 9) termsPage();

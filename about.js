@@ -156,7 +156,7 @@ function agendaRows() {
     ? `<ul class="agenda-list">${shown
         .map((o) => {
           const [d, m] = humanDate(o.day).split(" ");
-          return `<li><time datetime="${o.day}"><b>${d}</b>${m}</time><div><h3>${esc(o.t)}</h3><p>${pb("ISP " + esc(regionName(o.region)), `openRegion(${o.region})`, "text-action")}${contoh()}</p></div></li>`;
+          return `<li><time datetime="${o.day}"><b>${d}</b>${m}</time><div><h3>${esc(o.t)}</h3><p>${pb("ISP " + esc(regionName(o.region)), `openRegion(${o.region})`, "text-action")}${contoh()}</p>${joinButton(o)}</div></li>`;
         })
         .join("")}</ul>${rows.length > 6 ? pb(agendaAll ? "Tampilkan lebih sedikit" : `Tampilkan semua (${rows.length})`, "agendaAll=!agendaAll;$('agendaRows').innerHTML=agendaRows()", "outlined") : ""}`
     : "<p>Tidak ada event yang cocok. Coba kata lain atau nama kota.</p>";
