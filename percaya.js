@@ -67,7 +67,7 @@ function warningPage() {
   return `<section class="public-inner p-page"><div class="page-intro"><h1>Waspada penipuan.</h1><p>Nama komunitas investor bisa ditiru untuk menipu. Kenali batas ISP dan akun resminya.</p></div>
     <h2>ISP tidak pernah</h2><div class="p-never">${neverRows.map(([t, p]) => `<div><span class="mini-icon">${ic(12, 22)}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join("")}</div>
     <h2>Investasi memiliki risiko</h2><p>Nilai saham dan reksa dana bisa turun, dan kamu bisa kehilangan sebagian atau seluruh uangmu. Kinerja masa lalu tidak menjamin hasil berikutnya. Pelajari produknya dan pakai uang yang tidak kamu butuhkan dalam waktu dekat.</p>
-    <p>ISP bekerja sama dengan beberapa perusahaan sekuritas. Logo atau nama mereka di website ini bukan anjuran untuk memilih produknya, dan membuka akun tidak pernah menjadi syarat ikut kegiatan.</p>
+    <p>ISP bekerja sama dengan beberapa perusahaan sekuritas. Logo atau nama mereka di website ini bukan anjuran untuk memilih produknya. Kamu bisa mendaftar event di website ini tanpa membuka akun sekuritas.</p>
     <h2>Akun resmi ISP nasional</h2><ul class="social">${officialRows.map(([k, v, url]) => `<li><b>${k}</b><span>${outside(v, url)}</span></li>`).join("")}</ul>
     <p>Instagram dan kontak tiap regional ada di halaman regionalnya. Nama grup Telegram, WhatsApp, dan Facebook mudah ditiru, jadi tanyakan dulu lewat akun di atas sebelum bergabung.</p>
     ${pb("Cari halaman regional " + ic(16, 16), "publicPage(1)", "text-action")}
