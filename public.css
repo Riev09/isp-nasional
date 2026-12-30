@@ -698,3 +698,4 @@
 .isp-public .division-filter button { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; }
 .isp-public .division-filter button:hover { border-color: var(--teal); color: var(--teal); }
 .isp-public .division-filter button[aria-pressed="true"], .isp-public .division-filter button[aria-pressed="true"]:hover { border-color: var(--teal); background: var(--teal); color: #fff; }
+.real .isp-public a.portal-btn { text-decoration: none; gap: 5px; }

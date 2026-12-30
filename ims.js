@@ -163,6 +163,8 @@ async function launchIMS() {
 
 let publicView = 0;
 const pb = (label, fn, cls = "") => action(label, fn, "portal-btn " + cls);
+// Situs terpisah berisi pelatihan pengurus. Dibuka di tab baru.
+const learningHub = `<a class="portal-btn" href="https://chamidmuhajir-cmd.github.io/Studycase-isp/" target="_blank" rel="noopener" title="Pelatihan untuk pengurus ISP, dibuka di tab baru">Learning Hub<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" role="img" aria-label="(tab baru)"><path d="M4 2h8v8M12 2 2 12"/></svg></a>`;
 async function portal() {
   box.close();
   site = await api("public");
@@ -171,7 +173,7 @@ async function portal() {
     <header class="public-header">
       <button class="home-brand" aria-label="Beranda ISP" onclick="publicPage(0)">${brand}</button>
       <nav id="publicNav" aria-label="Navigasi publik">
-        ${pb("Tentang", "publicPage(4)")}${pb("Regional", "publicPage(1)")}${pb("Kegiatan", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}
+        ${pb("Tentang", "publicPage(4)")}${pb("Regional", "publicPage(1)")}${pb("Kegiatan", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}${learningHub}
       </nav>
       <div class="public-header-actions">
         ${pb("Cek status", "publicPage(6)", "nav-status")}
@@ -184,7 +186,7 @@ async function portal() {
     <footer class="public-footer"><div class="footer-content">
       <div class="footer-about"><div class="footer-logo">${brand}</div><p>Komunitas belajar pasar modal untuk investor Indonesia.</p></div>
       <div><h3>Jelajahi ISP</h3>${pb("Beranda", "publicPage(0)")}${pb("Tentang ISP", "publicPage(4)")}${pb("Cari regional", "publicPage(1)")}${pb("Kegiatan ISP", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}</div>
-      <div><h3>Kepengurusan</h3>${pb("Open Recruitment", "showRecruitment()")}${pb("Pantau pendaftaran", "publicPage(6)")}${pb(site.role ? "Dashboard pengurus" : "Login IMS", site.role ? "attempt(launchIMS)" : "loginIMS()")}</div>
+      <div><h3>Kepengurusan</h3>${pb("Open Recruitment", "showRecruitment()")}${pb("Pantau pendaftaran", "publicPage(6)")}${learningHub}${pb(site.role ? "Dashboard pengurus" : "Login IMS", site.role ? "attempt(launchIMS)" : "loginIMS()")}</div>
     </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Investor Saham Pemula</span><span>Konten edukasi · Investasi memiliki risiko.</span></div></footer>
   </main>`;
 }
@@ -194,7 +196,7 @@ function togglePublicMenu(btn) {
   btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
   $("publicNav").classList.toggle("expanded", open);
 }
-// Urutan menu: Tentang, Regional, Kegiatan, Artikel. Beranda dibuka lewat logo,
+// Urutan menu: Tentang, Regional, Kegiatan, Artikel, lalu tautan Learning Hub. Beranda dibuka lewat logo,
 // Open Recruitment ada di halaman Kegiatan.
 const publicNavOrder = [4, 1, 5, 2];
 function markPublicNav(k) {
