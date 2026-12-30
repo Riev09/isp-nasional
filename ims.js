@@ -78,7 +78,7 @@ async function attempt(fn) {
     await fn();
   } catch (e) {
     // Pesan tampil di jendela yang terbuka, atau di formulir pendaftaran.
-    const place = box.open ? box : document.querySelector(".apply-page form");
+    const place = box.open ? box : document.querySelector(".apply-page form, #ticketTest form");
     if (place) {
       let msg = $("issue");
       if (!msg) {
@@ -177,7 +177,7 @@ async function portal() {
     <header class="public-header">
       <button class="home-brand" aria-label="Beranda ISP" onclick="publicPage(0)">${brand}</button>
       <nav id="publicNav" aria-label="Navigasi publik">
-        ${pb("Tentang", "publicPage(4)")}${pb("Regional", "publicPage(1)")}${pb("Kegiatan", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}${learningHub}
+        ${pb("Tentang", "publicPage(4)")}${pb("Regional", "publicPage(1)")}${pb("Kegiatan", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}${pb("Kerja Sama", "publicPage(9)")}${learningHub}
       </nav>
       <div class="public-header-actions">
         ${pb("Cek status", "publicPage(6)", "nav-status")}
@@ -190,9 +190,10 @@ async function portal() {
     <div id="landing"></div>
     <footer class="public-footer"><div class="footer-content">
       <div class="footer-about"><div class="footer-logo">${brand}</div><p>Komunitas belajar pasar modal untuk investor Indonesia.</p></div>
-      <div><h3>Jelajahi ISP</h3>${pb("Beranda", "publicPage(0)")}${pb("Tentang ISP", "publicPage(4)")}${pb("Cari regional", "publicPage(1)")}${pb("Kegiatan ISP", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}</div>
+      <div><h3>Jelajahi ISP</h3>${pb("Beranda", "publicPage(0)")}${pb("Tentang ISP", "publicPage(4)")}${pb("Cari regional", "publicPage(1)")}${pb("Kegiatan ISP", "publicPage(5)")}${pb("Artikel", "publicPage(2)")}${pb("Kerja Sama", "publicPage(9)")}</div>
       <div><h3>Kepengurusan</h3>${pb("Open Recruitment", "showRecruitment()")}${pb("Pantau pendaftaran", "publicPage(6)")}${learningHub}${pb(site.role ? "Dashboard pengurus" : "Login IMS", site.role ? "attempt(launchIMS)" : "loginIMS()")}</div>
-    </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Investor Saham Pemula</span><span>Konten edukasi · Investasi memiliki risiko.</span></div></footer>
+      <div><h3>Keamanan</h3>${pb("Waspada penipuan", "publicPage(8)")}${pb("Kebijakan privasi", "publicPage(7)")}</div>
+    </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Investor Saham Pemula</span><span>Konten edukasi, bukan rekomendasi saham · Investasi memiliki risiko.</span></div></footer>
   </main>`;
 }
 function togglePublicMenu(btn) {
@@ -201,9 +202,9 @@ function togglePublicMenu(btn) {
   btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
   $("publicNav").classList.toggle("expanded", open);
 }
-// Urutan menu: Tentang, Regional, Kegiatan, Artikel, lalu tautan Learning Hub. Beranda dibuka lewat logo,
+// Urutan menu: Tentang, Regional, Kegiatan, Artikel, Kerja Sama, lalu tautan Learning Hub. Beranda dibuka lewat logo,
 // Open Recruitment ada di halaman Kegiatan.
-const publicNavOrder = [4, 1, 5, 2];
+const publicNavOrder = [4, 1, 5, 2, 9];
 function markPublicNav(k) {
   const nav = $("publicNav");
   nav.classList.remove("expanded");
@@ -280,9 +281,12 @@ const publicRoutes = {
   4: "tentang",
   5: "kegiatan",
   6: "status",
+  7: "privasi",
+  8: "waspada",
+  9: "kerja-sama",
 };
 const contoh = () => (site.trial ? ' <span class="tag tone3">Contoh</span>' : "");
-const publicTitles = ["", "Regional", "Artikel", "Open Recruitment", "Tentang", "Kegiatan", "Cek status"];
+const publicTitles = ["", "Regional", "Artikel", "Open Recruitment", "Tentang", "Kegiatan", "Cek status", "Kebijakan privasi", "Waspada penipuan", "Kerja Sama"];
 const dashRoutes = [
   "",
   "arsip",
@@ -297,6 +301,8 @@ const dashRoutes = [
   "audit",
   "akun",
   "laporan",
+  "kerja-sama",
+  "dampak",
 ];
 function setHash(hash) {
   if (location.hash.slice(1) === hash) return;
@@ -353,6 +359,9 @@ function renderPublic(k) {
     listOpen();
   }
   else if (k === 6) trackPage();
+  else if (k === 7) landing.innerHTML = privacyPage();
+  else if (k === 8) landing.innerHTML = warningPage();
+  else if (k === 9) landing.innerHTML = partnerPage();
   else {
     landing.innerHTML = homePage();
     startHome();
@@ -501,7 +510,7 @@ function showApply(id) {
             'multiple onchange="checkPDF(this,3)" ' + fileFilter(".pdf,application/pdf"),
           ) +
           (isTouch ? `<small>Di HP atau tablet, tekan tombol pilih berkas, lalu Files atau Pilih File untuk membuka berkas di perangkat. CV berupa foto atau Word perlu disimpan sebagai PDF dulu.</small>` : "") +
-          `<label class="check"><input type="checkbox" name="consent" value="yes" required>Saya setuju data digunakan untuk seleksi dan pendataan pengurus ISP jika bergabung.</label>`,
+          `<label class="check"><input type="checkbox" name="consent" value="yes" required>Saya setuju data digunakan untuk seleksi dan pendataan pengurus ISP jika bergabung. ${adultNote}</label>${policyLink()}`,
         "sendApplication",
         "Coba kirim (simulasi)",
       )
@@ -511,7 +520,7 @@ function showApply(id) {
 function dash(k) {
   if (!ims.role) return loginIMS();
   const items = national
-    ? [0, 5, 12, 2, 3, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
+    ? [0, 5, 12, 2, 3, 14, 13, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
     : [0, 2, 8, 9, 3, 4, 5, 6, 7, 10, ...(ims.hasArchive ? [1] : [])];
   if (!items.includes(k)) k = 0;
   box.close();
@@ -525,9 +534,9 @@ function dash(k) {
     return total ? `<span class="count" aria-label="${total} menunggu">${total}</span>` : "";
   };
   $("app").innerHTML =
-    `<aside id="side"><div class="spread">${brand}<button class="mobile" aria-label="Tutup menu" onclick="side.classList.remove('open')">${ic(12)}</button></div><small class="side-title">${esc(title)}</small>${items.map((i) => action(ic([0, 4, 2, 3, 4, 5, 6, 7, 13, 3, 4, 2, 4][i]) + modules[i] + waiting(i), "deskEvent=0;dash(" + i + ")", k === i ? "on" : "")).join("")}${national && ims.hasArchive ? action(ic(1) + "Arsip formulir", "openArchive()") : ""}<div class="bottom">${action(ic(8) + "Website ISP", "openPublic()")}${action(ic(17) + "Ganti kata sandi", "passwordForm()")}${action(ic(16) + "Keluar", "signOut()")}</div></aside>
+    `<aside id="side"><div class="spread">${brand}<button class="mobile" aria-label="Tutup menu" onclick="side.classList.remove('open')">${ic(12)}</button></div><small class="side-title">${esc(title)}</small>${items.map((i) => action(ic([0, 4, 2, 3, 4, 5, 6, 7, 13, 3, 4, 2, 4, 7, 6][i]) + modules[i] + waiting(i), "deskEvent=0;dash(" + i + ")", k === i ? "on" : "")).join("")}${national && ims.hasArchive ? action(ic(1) + "Arsip formulir", "openArchive()") : ""}<div class="bottom">${action(ic(8) + "Website ISP", "openPublic()")}${action(ic(17) + "Ganti kata sandi", "passwordForm()")}${action(ic(16) + "Keluar", "signOut()")}</div></aside>
  <main class="workspace"><header><div class="row"><button class="mobile" aria-label="Menu" onclick="side.classList.add('open')">${ic(10)}</button><b>${esc(title)}</b>${site.trial ? '<span class="tag tone3">Data simulasi</span>' : ""}</div><div class="row"><button onclick="attempt(refreshIMS)" aria-label="Muat ulang">Perbarui</button><span class="avatar hide">${national ? "AN" : ims.role[0] + "R"}</span><b class="hide">${national ? "Admin Nasional" : ims.role + " Regional"}<small>${esc(ims.user || "")}</small></b></div></header>
- <section><div class="spread title"><div><h1 id="heading">${modules[k]}</h1><p id="subheading">${["", "Arsip regional", "Direktori anggota dan riwayat jabatan", "Agenda regional", "Tulisan regional", "Buku kas regional", "Evaluasi regional", "Komisi regional", "Pendaftaran dan seleksi pengurus", "Masa bakti, divisi, dan jabatan", "500 aktivitas terakhir · WIB", "Siapa saja yang bisa masuk dashboard", "Artikel, kegiatan, dan transaksi dari semua regional"][k]}</p></div><div class="row wrap" id="actions"></div></div><div id="panel"></div></section></main>`;
+ <section><div class="spread title"><div><h1 id="heading">${modules[k]}</h1><p id="subheading">${["", "Arsip regional", "Direktori anggota dan riwayat jabatan", "Agenda regional", "Tulisan regional", "Buku kas regional", "Evaluasi regional", "Komisi regional", "Pendaftaran dan seleksi pengurus", "Masa bakti, divisi, dan jabatan", "500 aktivitas terakhir · WIB", "Siapa saja yang bisa masuk dashboard", "Artikel, kegiatan, dan transaksi dari semua regional", "Pesan dari halaman Kerja Sama di website", "Hasil tes sebelum dan sesudah kelas dari semua regional"][k]}</p></div><div class="row wrap" id="actions"></div></div><div id="panel"></div></section></main>`;
   const panel = $("panel");
   if (k === 0) overviewIMS();
   else if (k === 2) memberPage();
@@ -537,6 +546,8 @@ function dash(k) {
   else if (k === 9) termsPage();
   else if (k === 11) accountPage();
   else if (k === 12) nationalReports();
+  else if (k === 13) partnersPage();
+  else if (k === 14) impactPage();
   else if (k === 10)
     panel.innerHTML = table(
       "Aktivitas",

@@ -58,7 +58,7 @@ function showArticle(id) {
   document.title = a.t + " · Investor Saham Pemula";
   const more = site.articles.filter((x) => x !== a).slice(0, 3);
   $("landing").innerHTML =
-    `<section class="public-inner news-page"><article class="news">${pb("← Semua artikel", "publicPage(2)", "text-action")}<h1>${esc(a.t)}</h1><p class="news-meta">${a.writer ? `<b>${byline(a)}</b> · ` : ""}ISP ${esc(regionName(a.region))}${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</p>${articleBody(a)}</article></section>` +
+    `<section class="public-inner news-page"><article class="news">${pb("← Semua artikel", "publicPage(2)", "text-action")}<h1>${esc(a.t)}</h1><p class="news-meta">${a.writer ? `<b>${byline(a)}</b> · ` : ""}ISP ${esc(regionName(a.region))}${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</p>${articleBody(a)}<footer class="p-risks">${riskLine()}</footer></article></section>` +
     (more.length ? `<section class="public-inner articles-section"><div class="section-heading"><h2>Artikel lainnya</h2></div><div class="article-grid">${more.map(articleCard).join("")}</div></section>` : "");
 }
 

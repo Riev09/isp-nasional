@@ -19,6 +19,8 @@ const modules = [
   "Audit log",
   "Akun pengurus",
   "Laporan BPH",
+  "Kerja sama",
+  "Dampak kelas",
 ];
 const stateTones = {
   "Menunggu ketua": "tone3",
@@ -38,7 +40,7 @@ const canDecide = (o) =>
   (national ? o.state === "Menunggu nasional" : job === 0 && o.state === "Menunggu ketua");
 // Pengajuan yang menunggu keputusan akun ini, untuk penanda angka di menu.
 const waitingFor = (k) =>
-  ![4, 5, 12].includes(k) ? [] : localRows.filter((o) => canDecide(o) && (k === 12 || o.k === k));
+  k === 13 ? ims.inquiries.filter((o) => o.state === "Baru") : ![4, 5, 12].includes(k) ? [] : localRows.filter((o) => canDecide(o) && (k === 12 || o.k === k));
 const rowDate = (o) =>
   o.k === 3 ? humanDate(o.detail) : o.day ? humanDate(o.day) : o.stamp ? stamp(o.stamp).split(",")[0] : "—";
 const detailButton = (o) =>

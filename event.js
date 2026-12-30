@@ -43,7 +43,8 @@ function showEvent(id) {
         : form(
             `<h2>Daftar sebagai peserta</h2><p class="hold">Versi simulasi. Isian hanya tersimpan di tab ini dan tidak dikirim, jadi jangan masukkan data asli.</p><input type="hidden" name="event" value="${id}">` +
               contacts({}) +
-              '<label class="check"><input type="checkbox" name="consent" value="yes" required><span>Saya setuju data ini dipakai ISP untuk pendaftaran dan daftar hadir event.</span></label>' +
+              '<label class="check"><input type="checkbox" name="consent" value="yes" required><span>' + (e.test ? "Saya setuju data ini dipakai ISP untuk pendaftaran, daftar hadir, dan hasil tes event." : "Saya setuju data ini dipakai ISP untuk pendaftaran dan daftar hadir event.") + " " + adultNote + "</span></label>" +
+              policyLink() +
               (e.broker
                 ? `<fieldset class="e-share"><legend>Buka akun di ${esc(e.broker)}, tidak wajib</legend><p>Kamu tetap bisa ikut tanpa membuka akun. Link pendaftarannya muncul setelah kamu mendaftar event.</p>${shareCheck(e.broker)}</fieldset>`
                 : ""),
@@ -84,7 +85,7 @@ function ticketPage(t) {
         : `<div><h2>Nomor peserta</h2><p class="st-big">${esc(t.number)}</p><p>${esc(t.name)}</p></div>`
     }</div>
   </div></div>
-  <div class="h-in st-body"><div class="st-main">${t.broker ? `<div id="ticketBroker">${brokerPanel(t)}</div>` : `<h2 class="st-h">Sampai jumpa di lokasi</h2><p>Sebutkan nama atau nomor pesertamu kepada panitia saat datang.</p>`}</div>
+  <div class="h-in st-body"><div class="st-main">${t.test ? `<div id="ticketTest">${testPanel(t)}</div>` : ""}${t.broker ? `<div id="ticketBroker">${brokerPanel(t)}</div>` : `<h2 class="st-h">Sampai jumpa di lokasi</h2><p>Sebutkan nama atau nomor pesertamu kepada panitia saat datang.</p>`}</div>
   <div class="st-side"><div><h2 class="st-h">Tiketmu</h2>${factsHTML([
     ["Nama", t.name],
     ["Nomor peserta", t.number],
@@ -187,6 +188,8 @@ function signupForm(id) {
         field("Kuota, kosongkan jika tanpa batas", "quota", e.quota, "number", 'min="1" max="100000"') +
         "</div>" +
         area("Keterangan untuk peserta, boleh dikosongkan", "note", e.note || "", 'maxlength="1000"') +
+        selectField("Tes sebelum dan sesudah kelas", "test", opt("", "Tanpa tes", e.test) + ims.tests.map((t) => opt(t.id, t.name + ", " + t.count + " soal", e.test)).join("")) +
+        `<small>Peserta mengerjakannya di tiket. Hasilnya masuk ke rekap dampak nasional tanpa nama.</small>` +
         `<h3>Buka akun sekuritas, jika ada</h3><p>Peserta melihat linknya di tiket setelah mendaftar. Mintalah link khusus event ini ke sekuritas supaya datanya tidak tercampur.</p>` +
         field("Nama sekuritas", "broker", e.broker, "text", 'maxlength="80" list="brokers" placeholder="Kosongkan jika tidak bekerja sama"') +
         `<datalist id="brokers">${ispStrategic.map(([n]) => opt(n, n)).join("")}</datalist>` +
@@ -252,7 +255,8 @@ function drawDesk() {
   const e = eventOf(deskEvent);
   deskTop();
   $("deskList").innerHTML =
-    `<div class="card table"><div class="spread bar"><h2>Peserta</h2><div class="row wrap chipset" id="deskModes" role="group" aria-label="Saring peserta"></div><div class="search">${ic(14)}<input type="search" aria-label="Cari peserta" placeholder="Nama, nomor, atau kontak" value="${esc(deskFind)}" oninput="deskFind=this.value;deskTable()"></div></div><div class="scroll"><table><thead><tr>${["No.", "Peserta", "Kontak", "Kehadiran", ...(e.broker ? ["Buka akun"] : []), ""].map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody id="deskBody"></tbody></table></div></div>` +
+    (e.test ? testBox() : "") +
+    `<div class="card table"><div class="spread bar"><h2>Peserta</h2><div class="row wrap chipset" id="deskModes" role="group" aria-label="Saring peserta"></div><div class="search">${ic(14)}<input type="search" aria-label="Cari peserta" placeholder="Nama, nomor, atau kontak" value="${esc(deskFind)}" oninput="deskFind=this.value;deskTable()"></div></div><div class="scroll"><table><thead><tr>${["No.", "Peserta", "Kontak", "Kehadiran", ...(e.test ? ["Tes"] : []), ...(e.broker ? ["Buka akun"] : []), ""].map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody id="deskBody"></tbody></table></div></div>` +
     (e.broker
       ? boxHTML(
           "Data dari " + esc(e.broker),
@@ -280,11 +284,12 @@ function deskTable() {
           `<b class="wrapped">${esc(r.name)}</b><small>${esc(r.institution)}</small>`,
           `${esc(r.email)}<small>+${esc(r.phone)}</small>`,
           `<button class="${r.present ? "here" : ""}" aria-pressed="${!!r.present}" aria-label="Hadir: ${esc(r.name)}" onclick="mark('present',${!r.present},[${r.id}])">${r.present ? ic(17, 15) + "Hadir" : "Tandai hadir"}</button>`,
+          ...(e.test ? [[r.pre, r.post].map((v) => (v === null ? "—" : v)).join(" → ") + `<small>dari ${testOf(e.test).count} soal</small>`] : []),
           ...(e.broker ? [`<div class="e-account">${account(r)}</div>`] : []),
           `<button class="link" aria-label="Hapus ${esc(r.name)}" onclick="dropAttendee(${r.id})">Hapus</button>`,
         ]),
       )
-      .join("") || `<tr><td colspan="6">${deskRows.length ? "Tidak ada peserta yang cocok." : "Belum ada pendaftar. Bagikan link pendaftarannya."}</td></tr>`;
+      .join("") || `<tr><td colspan="7">${deskRows.length ? "Tidak ada peserta yang cocok." : "Belum ada pendaftar. Bagikan link pendaftarannya."}</td></tr>`;
 }
 // Dicatat per peserta tanpa memuat ulang halaman, supaya daftar tidak melompat saat mencatat kehadiran.
 function mark(key, on, ids) {
@@ -302,7 +307,7 @@ function mark(key, on, ids) {
 // Angka di daftar kegiatan mengikuti daftar peserta yang sedang dibuka.
 function countDesk() {
   const n = (k) => deskRows.filter((r) => r[k]).length;
-  Object.assign(eventOf(deskEvent), { total: deskRows.length, present: n("present"), confirmed: n("confirmed"), share: n("share"), claimed: deskRows.filter((r) => r.claimed || r.confirmed).length });
+  Object.assign(eventOf(deskEvent), { total: deskRows.length, present: n("present"), confirmed: n("confirmed"), share: n("share"), claimed: deskRows.filter((r) => r.claimed || r.confirmed).length, ...testCounts(deskRows) });
 }
 function dropAttendee(id) {
   const r = deskRows.find((x) => x.id === id);
@@ -333,12 +338,12 @@ async function exportAttendees(forBroker) {
   if (!rows.length) throw Error(forBroker ? "Belum ada peserta yang setuju datanya dibagikan." : "Belum ada peserta.");
   const heads = forBroker
     ? ["Nama", "Email", "WhatsApp", "Status pembukaan akun"]
-    : ["No.", "Nama", "Email", "WhatsApp", "Institusi atau pekerjaan", "Mendaftar (WIB)", "Hadir", ...(e.broker ? ["Mengaku buka akun", "Terkonfirmasi sekuritas", "Setuju berbagi data"] : [])];
+    : ["No.", "Nama", "Email", "WhatsApp", "Institusi atau pekerjaan", "Mendaftar (WIB)", "Hadir", ...(e.broker ? ["Mengaku buka akun", "Terkonfirmasi sekuritas", "Setuju berbagi data"] : []), ...(e.test ? ["Benar sebelum kelas", "Benar sesudah kelas"] : [])];
   const yes = (v) => (v ? "Ya" : "Tidak"),
     cells = (r) =>
       forBroker
         ? [r.name, r.email, "+" + r.phone, ""]
-        : [r.number, r.name, r.email, "+" + r.phone, r.institution, stamp(r.stamp), yes(r.present), ...(e.broker ? [yes(r.claimed), yes(r.confirmed), yes(r.share)] : [])];
+        : [r.number, r.name, r.email, "+" + r.phone, r.institution, stamp(r.stamp), yes(r.present), ...(e.broker ? [yes(r.claimed), yes(r.confirmed), yes(r.share)] : []), ...(e.test ? [r.pre ?? "", r.post ?? ""] : [])];
   await api(`events/${deskEvent}/export`, { kind: forBroker ? "sekuritas" : "lengkap" });
   const last = 4 + rows.length;
   saveFile(
@@ -347,7 +352,7 @@ async function exportAttendees(forBroker) {
         name: "Peserta",
         freeze: 4,
         filter: `A4:${colName(heads.length - 1)}${last}`,
-        widths: forBroker ? [32, 34, 20, 26] : [7, 30, 34, 20, 28, 22, 10, 20, 24, 20].slice(0, heads.length),
+        widths: forBroker ? [32, 34, 20, 26] : [7, 30, 34, 20, 28, 22, 10, 20, 24, 20, 20, 20].slice(0, heads.length),
         rows: [
           [[`${o.t} · ISP ${regionName(bIndex)}`, xs.title]],
           [[forBroker ? `${humanDate(o.detail)}. Untuk ${e.broker}: isi kolom Status pembukaan akun dengan Berhasil atau Belum, lalu kirim kembali ke ISP.` : `${humanDate(o.detail)}. ${rows.length} peserta. Diunduh ${humanDate(ims.today)}. Berisi data pribadi, simpan dengan aman.`, xs.note]],

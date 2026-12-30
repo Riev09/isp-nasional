@@ -50,7 +50,7 @@ function homePage() {
     <div><label for="homeCity">Cari kota</label><input id="homeCity" type="search" placeholder="Contoh: Yogyakarta" autocomplete="off" oninput="findCity()"><output id="homeCityResult" for="homeCity"></output></div></div>
     ${petaHTML()}</div></section>
   ${site.articles.length ? `<section class="public-inner articles-section"><div class="section-heading"><h2>Artikel ISP</h2>${pb("Semua artikel " + ic(16, 16), "publicPage(2)", "text-action")}</div>${renderArticles(3)}</section>` : ""}
-  <section class="public-inner strategic-home"><h2>Strategic partner ISP</h2>${strategicHTML()}</section>
+  <section class="public-inner strategic-home"><div><h2>Strategic partner ISP</h2>${pb("Kerja sama dengan ISP " + ic(16, 16), "publicPage(9)", "text-action")}</div>${strategicHTML()}</section>
   <section class="h-block h-join"><div class="h-in"><div data-in><h2>Mulai dari regional terdekat.</h2><p class="h-lead">Cari komunitas ISP di kotamu, lalu kenalan dengan pengurusnya.</p></div>${pb("Temukan regional", "publicPage(1)", "outlined")}</div></section>
   </div>`;
 }

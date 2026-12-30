@@ -122,6 +122,7 @@ function aboutPage() {
     <ul class="social">${ispSocial.map(([place, account, n, unit, url]) => `<li><b>${place}</b><span>${url ? `<a href="${url}" target="_blank" rel="noopener">${account}</a>` : account}</span><strong>${n} <small>${unit}</small></strong></li>`).join("")}</ul>
     <small class="data-note">Data ISP per November 2026.</small>
     <p class="contact-line">Pertanyaan atau kerja sama: <a href="mailto:${ispEmail}">${ispEmail}</a></p>
+    ${pb("Lihat halaman Kerja Sama " + ic(16, 16), "publicPage(9)", "text-action")}
   </section>
   <section class="public-inner" id="strategic-partner">${headingHTML("Strategic partner")}${strategicHTML()}</section>
   <section class="public-inner" id="partner">${headingHTML("Partner ISP")}

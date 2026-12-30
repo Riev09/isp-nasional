@@ -447,7 +447,7 @@
     transform: translateY(0);
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .real .isp-public .public-header {
     gap: 12px;
     padding-inline: 4.5%;
@@ -460,7 +460,7 @@
     padding-inline: 9px;
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 1040px) {
   .real .isp-public .public-header {
     flex-wrap: wrap;
   }
@@ -485,6 +485,8 @@
   .public-header-actions {
     margin-left: auto;
   }
+}
+@media (max-width: 850px) {
   .region-grid,
   .article-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -804,3 +806,59 @@ dialog .news-text p { font-size: 15.500px; }
 .isp-public .e-done { color: #0b6b52; display: flex; align-items: center; gap: 8px; }
 .st-side .prose { white-space: pre-line; overflow-wrap: anywhere; }
 #ticketIssue { color: #a72132; }
+/* Privasi, waspada penipuan, dan Kerja Sama */
+.real .isp-public .p-page { max-width: 860px; margin-inline: auto; }
+.isp-public .p-page h2 { font-size: 26px; letter-spacing: -0.03em; color: var(--navy); margin: 44px 0 14px; }
+.isp-public .p-page > p { font-size: 16px; line-height: 1.6; max-width: 700px; margin: 0 0 12px; color: #3c5568; }
+.isp-public .p-draft { font-size: 15px; max-width: none; }
+.isp-public .p-page > .p-draft { color: #6b3b00; max-width: none; }
+.isp-public .p-page h3, .isp-public .p-packs h3 { margin: 0; font-size: 18px; color: var(--navy); }
+.isp-public .p-page a:not(.portal-btn), .p-link a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.p-data { display: grid; }
+.p-data article { border-top: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px 28px; }
+.p-data dl { margin: 0; display: grid; gap: 10px; }
+.p-data dl div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; }
+.p-data dt { color: var(--muted); font-size: 14px; }
+.p-data dd { margin: 0; font-size: 15px; line-height: 1.5; }
+.p-list { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: #3c5568; }
+.p-never { display: grid; gap: 22px; }
+.p-never > div { display: flex; gap: 16px; }
+.p-never .mini-icon { background: #ffecee; color: #a72132; flex: none; }
+.isp-public .p-never p, .isp-public .p-report p { font-size: 15px; margin: 4px 0 0; color: var(--muted); }
+.p-report { list-style: none; margin: 0 0 18px; padding: 0; border-bottom: 1px solid var(--line); }
+.p-report li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.p-report li > div { flex: 1 1 320px; }
+.p-packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.p-packs article { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.isp-public .p-packs p { margin: 0; color: var(--muted); font-size: 15px; }
+.p-packs ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.p-packs .portal-btn { margin-top: auto; }
+.about-page .hero-buttons { margin-top: 26px; }
+.isp-public .p-measure li { font-size: 17px; }
+.isp-public #partnerForm { scroll-margin-top: 90px; }
+.isp-public #partnerForm h2 { font-size: 32px; letter-spacing: -0.03em; color: var(--navy); margin: 0 0 16px; }
+.isp-public .p-link { margin: 0; font-size: 15px; }
+.p-risks { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+.isp-public .p-risk { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
+.footer-content { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+@media (max-width: 850px) {
+  .p-packs { grid-template-columns: 1fr; }
+  .p-data article { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) { .p-data dl div { grid-template-columns: 1fr; gap: 2px; } }
+/* Tes singkat di tiket */
+#ticketTest { display: grid; gap: 14px; justify-items: start; margin-bottom: 40px; scroll-margin-top: 90px; }
+#ticketTest > * { margin: 0; }
+#ticketTest .form { width: 100%; display: grid; gap: 20px; }
+.t-q { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0; min-width: 0; display: grid; gap: 4px; }
+.t-q legend { padding: 0 6px; font-weight: 700; color: var(--navy); font-size: 16px; }
+.isp-public .t-q .check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 400; font-size: 15px; cursor: pointer; }
+.isp-public .t-q .check input { width: 20px; height: 20px; min-height: 0; flex: none; }
+.t-score { display: flex; gap: 40px; }
+.t-score dt { color: var(--muted); font-size: 14px; }
+.t-score dd { margin: 0; font-size: 40px; font-weight: 750; letter-spacing: -0.03em; color: var(--navy); }
+.t-review summary { cursor: pointer; color: var(--teal); font-weight: 700; padding: 10px 0; }
+.t-review ol { padding-left: 22px; display: grid; gap: 12px; }
+.t-review b { display: block; }
+.p-page .social { margin-bottom: 16px; }
