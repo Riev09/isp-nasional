@@ -39,12 +39,13 @@ const articleTeaser = (a) => {
     .trim();
   return esc(t.slice(0, 125)) + (t.length > 125 ? "…" : "");
 };
+const byline = (a) => (a.writer ? "Oleh " + esc(a.writer) : "");
 const articleDate = (a) => (a.stamp ? stamp(a.stamp).split(",")[0] : "");
 
 /* Halaman publik */
 function articleCard(a) {
   const cover = coverOf(a);
-  return `<article class="public-article">${cover ? `<img class="pic" src="${esc(imageURL(cover, true))}" alt="" loading="lazy" onclick="openArticle(${a.id})">` : ""}<div class="article-meta">${cover ? "" : ic(4, 18)} ISP ${esc(regionName(a.region))}${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</div><h3>${esc(a.t)}</h3><p>${articleTeaser(a)}</p>${pb("Baca artikel " + ic(16, 16), `openArticle(${a.id})`, "text-action")}</article>`;
+  return `<article class="public-article">${cover ? `<img class="pic" src="${esc(imageURL(cover, true))}" alt="" loading="lazy" onclick="openArticle(${a.id})">` : ""}<div class="article-meta">${cover ? "" : ic(4, 18)} ISP ${esc(regionName(a.region))}${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</div><h3>${esc(a.t)}</h3>${a.writer ? `<small class="byline">${byline(a)}</small>` : ""}<p>${articleTeaser(a)}</p>${pb("Baca artikel " + ic(16, 16), `openArticle(${a.id})`, "text-action")}</article>`;
 }
 function openArticle(id) {
   setHash("artikel/" + id);
@@ -57,7 +58,7 @@ function showArticle(id) {
   document.title = a.t + " · Investor Saham Pemula";
   const more = site.articles.filter((x) => x !== a).slice(0, 3);
   $("landing").innerHTML =
-    `<section class="public-inner news-page"><article class="news">${pb("← Semua artikel", "publicPage(2)", "text-action")}<h1>${esc(a.t)}</h1><p class="news-meta"><b>ISP ${esc(regionName(a.region))}</b>${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</p>${articleBody(a)}</article></section>` +
+    `<section class="public-inner news-page"><article class="news">${pb("← Semua artikel", "publicPage(2)", "text-action")}<h1>${esc(a.t)}</h1><p class="news-meta">${a.writer ? `<b>${byline(a)}</b> · ` : ""}ISP ${esc(regionName(a.region))}${a.stamp ? " · " + articleDate(a) : ""}${contoh()}</p>${articleBody(a)}</article></section>` +
     (more.length ? `<section class="public-inner articles-section"><div class="section-heading"><h2>Artikel lainnya</h2></div><div class="article-grid">${more.map(articleCard).join("")}</div></section>` : "");
 }
 
@@ -70,6 +71,8 @@ function articleForm() {
       `<p class="hold">Versi simulasi. Artikel dan gambarnya hanya tersimpan di tab ini dan hilang saat halaman dimuat ulang.</p>` +
         field("", "k", 4, "hidden") +
         field("Judul artikel", "t", "", "text", 'required maxlength="100"') +
+        // Nama terakhir yang dipakai akun ini diisikan lagi.
+        field("Nama penulis", "writer", localRows.find((o) => o.k === 4 && o.author === ims.user && o.writer)?.writer, "text", 'required maxlength="80" placeholder="Nama yang tampil di artikel"') +
         `<div class="shot-field"><b>Foto utama</b><small>Tampil besar di atas artikel dan di daftar artikel. Boleh dikosongkan.</small><div id="coverShot"></div></div>` +
         area("Isi artikel", "detail", "", 'required maxlength="8000" rows="12"') +
         `<small>Beri satu baris kosong di antara paragraf. Untuk gambar di tengah tulisan, letakkan kursor di tempatnya, lalu tekan Sisipkan gambar.</small>
@@ -147,12 +150,12 @@ function dropShot(n) {
 }
 function previewArticle() {
   const f = box.querySelector("form").elements;
-  $("articlePreview").innerHTML = `<div class="news"><h1>${esc(f.t.value || "Judul artikel")}</h1>${articleBody({ detail: f.detail.value, images: Object.entries(shots).map(([n, x]) => ({ slot: +n, src: x.src, caption: x.caption || "Keterangan belum diisi" })) })}</div>`;
+  $("articlePreview").innerHTML = `<div class="news"><h1>${esc(f.t.value || "Judul artikel")}</h1><p class="news-meta"><b>${byline({ writer: f.writer.value || "nama penulis" })}</b> · ISP ${esc(regionName(bIndex))}</p>${articleBody({ detail: f.detail.value, images: Object.entries(shots).map(([n, x]) => ({ slot: +n, src: x.src, caption: x.caption || "Keterangan belum diisi" })) })}</div>`;
   $("articlePreview").scrollIntoView({ block: "start" });
 }
 async function saveArticle(f) {
   const d = new FormData();
-  for (const k of ["k", "t", "detail"]) d.set(k, f.elements[k].value);
+  for (const k of ["k", "t", "writer", "detail"]) d.set(k, f.elements[k].value);
   for (const [n, x] of Object.entries(shots)) {
     d.set("image" + n, x.blob, "gambar.jpg");
     d.set("caption" + n, x.caption);

@@ -166,7 +166,7 @@ function reviewB(id) {
   modal(
     esc(o.t),
     `<div class="row wrap">${stateBadge(o)}<span class="muted">ISP ${esc(regionName(o.i))} · ${rowDate(o)}${o.k === 5 ? " · " + cashSource(o) : ""} · ${esc(o.author)}</span></div>` +
-      (o.k === 5 ? `<p class="big">${signed(o.v)}</p>` : o.k === 4 ? `<div class="news">${articleBody(o)}</div>` : "") +
+      (o.k === 5 ? `<p class="big">${signed(o.v)}</p>` : o.k === 4 ? (o.writer ? `<p><b>${byline(o)}</b></p>` : "") + `<div class="news">${articleBody(o)}</div>` : "") +
       (o.reason ? `<div class="info"><b>Alasan ${o.state === "Dibatalkan" ? "pembatalan" : "penolakan"}</b><p>${esc(o.reason)}</p></div>` : "") +
       (national && o.batch && o.state === "Disetujui"
         ? action(o.batch.startsWith("Impor") ? "Batalkan seluruh impor ini" : "Batalkan transaksi", `voidForm(${o.id})`)
