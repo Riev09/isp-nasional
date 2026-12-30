@@ -452,7 +452,7 @@ function applyForm(id) {
 function dash(k) {
   if (!ims.role) return loginIMS();
   const items = national
-    ? [0, 12, 2, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
+    ? [0, 5, 12, 2, 8, 9, ...(ims.sim ? [6] : []), 11, 10]
     : [0, 2, 8, 9, 3, 4, 5, 6, 7, 10, ...(ims.hasArchive ? [1] : [])];
   if (!items.includes(k)) k = 0;
   box.close();

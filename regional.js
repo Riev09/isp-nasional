@@ -25,6 +25,7 @@ const stateTones = {
   "Menunggu nasional": "tone1",
   Disetujui: "green",
   Ditolak: "red",
+  Dibatalkan: "grey",
   Tercatat: "grey",
 };
 const stateBadge = (o) => badge(o.k === 4 && o.state === "Disetujui" ? "Terbit" : o.state, stateTones[o.state]);
@@ -165,9 +166,12 @@ function reviewB(id) {
     short = o.k === 5 && o.v < 0 && left < 0;
   modal(
     esc(o.t),
-    `<div class="row wrap">${stateBadge(o)}<span class="muted">ISP ${esc(regionName(o.i))} · ${rowDate(o)} · ${esc(o.author)}</span></div>` +
+    `<div class="row wrap">${stateBadge(o)}<span class="muted">ISP ${esc(regionName(o.i))} · ${rowDate(o)}${o.k === 5 ? " · " + cashSource(o) : ""} · ${esc(o.author)}</span></div>` +
       (o.k === 5 ? `<p class="big">${signed(o.v)}</p>` : o.k === 4 ? `<div class="prose">${esc(o.detail)}</div>` : "") +
-      (o.reason ? `<div class="info"><b>Alasan penolakan</b><p>${esc(o.reason)}</p></div>` : "") +
+      (o.reason ? `<div class="info"><b>Alasan ${o.state === "Dibatalkan" ? "pembatalan" : "penolakan"}</b><p>${esc(o.reason)}</p></div>` : "") +
+      (national && o.batch && o.state === "Disetujui"
+        ? action(o.batch.startsWith("Impor") ? "Batalkan seluruh impor ini" : "Batalkan transaksi", `voidForm(${o.id})`)
+        : "") +
       (canDecide(o)
         ? (short ? `<p class="hold">Kas kurang ${rp(-left)}, jadi pengeluaran ini ditahan dulu.</p>` : "") +
           `<button class="primary" id="yesB" ${short ? "disabled" : ""} onclick="attempt(()=>decide(${id},true))">Setujui</button>` +

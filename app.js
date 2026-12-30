@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('id-ID'),rp=n=>'Rp'+fmt(n),sum=a=>a.reduce((x,y)=>x+y,0),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('id-ID'),rp=n=>'Rp'+fmt(n||0),sum=a=>a.reduce((x,y)=>x+y,0),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths=[
 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',

@@ -67,3 +67,12 @@ aside .count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radi
 .k-score { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: #092f44; }
 .k-score small { display: inline; font-size: 20px; color: #52647b; }
 #panel > .hold { margin-top: 18px; }
+/* Keuangan nasional */
+.workspace :is(th, td).num { text-align: right; white-space: nowrap; }
+.cash-period { align-items: flex-end; }
+.cash-period label { display: grid; gap: 5px; font-size: 14px; }
+.cash-period .muted { padding-bottom: 12px; }
+#cashPreview { display: grid; gap: 14px; }
+#cashPreview h3 { margin: 6px 0 0; }
+#cashPreview ul { margin: 0; padding-left: 20px; }
+#cashPreview .hold ul { margin: 6px 0; }

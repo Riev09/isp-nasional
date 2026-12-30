@@ -109,6 +109,11 @@ function nationalOverview() {
     ) +
     `<div class="d-stack">` +
     boxHTML(
+      "Kas nasional dan regional",
+      `<p class="big">${rp(sum(ims.cash.map((c) => c.total)))}</p><p>Total saldo dari transaksi yang disetujui.</p>`,
+      action("Buka keuangan", "dash(5)", "link"),
+    ) +
+    boxHTML(
       "Anggota baru per bulan",
       `<div class="d-chart" role="img" aria-label="${growth.map(([m, n]) => monthName(m) + " " + n).join(", ")}">${growth
         .map(([m, n]) => `<div title="${monthName(m)} ${m.slice(0, 4)}: ${n} orang"><b>${n || ""}</b><i style="height:${Math.round((n / max) * 120)}px" class="${m === month ? "now" : ""}"></i><span>${monthName(m)}</span></div>`)
@@ -253,12 +258,14 @@ function treasurerOverview() {
 
 /* Buku kas */
 function cashPage() {
+  if (national) return nationalCash();
   if (job === 1) {
     $("panel").innerHTML = boxHTML("Saldo kas", `<p class="big">${rp(cashTotal())}</p><p>Rincian kas hanya bisa dibuka ketua dan bendahara.</p>`);
     return;
   }
+  $("actions").innerHTML = action(ic(15) + "Unduh Excel", "attempt(()=>exportCash(bIndex))");
   if (job === 2)
-    $("actions").innerHTML = action(ic(13) + "Catat pemasukan", "newB(5,1)", "primary") + action("Catat pengeluaran", "newB(5,-1)");
+    $("actions").innerHTML += action(ic(13) + "Catat pemasukan", "newB(5,1)", "primary") + action("Catat pengeluaran", "newB(5,-1)");
   const rows = myRows(5).sort((a, b) => (b.day || "").localeCompare(a.day || "") || b.id - a.id),
     done = rows.filter((o) => o.state === "Disetujui"),
     wait = rows.filter((o) => o.state === "Menunggu ketua"),
@@ -274,9 +281,9 @@ function cashPage() {
       "Transaksi",
       ["Tanggal", "Keterangan", "Jumlah", "Status", ""],
       filtered(rows).map((o) =>
-        tr([rowDate(o), `<b class="wrapped">${esc(o.t)}</b><small class="wrapped">${o.reason ? "Alasan: " + esc(o.reason) : o.v > 0 ? "Pemasukan" : "Pengeluaran"}</small>`, `<span class="nowrap">${signed(o.v)}</span>`, stateBadge(o), detailButton(o)]),
+        tr([rowDate(o), `<b class="wrapped">${esc(o.t)}</b><small class="wrapped">${o.reason ? "Alasan: " + esc(o.reason) : (o.v > 0 ? "Pemasukan" : "Pengeluaran") + (o.batch ? " · " + cashSource(o) : "")}</small>`, `<span class="nowrap">${signed(o.v)}</span>`, stateBadge(o), detailButton(o)]),
       ),
-      filterChips(["Menunggu ketua", "Disetujui", "Ditolak"]),
+      filterChips(["Menunggu ketua", "Disetujui", "Ditolak", ...(rows.some((o) => o.batch) ? ["Dibatalkan"] : [])]),
     );
 }
 // Saldo harian bulan berjalan. Transaksi lama tanpa tanggal masuk ke saldo awal.
