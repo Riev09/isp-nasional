@@ -180,7 +180,7 @@ function cashImport() {
     `<p>Pakai templat atau berkas hasil unduhan dari halaman ini. Satu berkas boleh berisi banyak regional. Isi kolom Regional dengan <b>Nasional</b> untuk kas nasional.</p>
     <p class="hold">Transaksi yang diimpor nasional langsung dihitung ke saldo regional, tanpa persetujuan ketua.</p>
     <div class="row wrap">${action(ic(15) + "Unduh templat", "attempt(cashTemplate)")}</div><p class="hold">Versi simulasi. Berkas hanya dibaca di browser ini, tidak dikirim, dan hasilnya hilang saat halaman dimuat ulang.</p>
-    <label>Berkas Excel (.xlsx) atau CSV, hingga 2 MB dan 1.000 transaksi<input type="file" id="cashFile" accept=".xlsx,.csv" onchange="attempt(()=>readCashFile(this))"></label><div id="cashPreview" aria-live="polite"></div>`,
+    <label>Berkas Excel (.xlsx) atau CSV, hingga 2 MB dan 1.000 transaksi<input type="file" id="cashFile" ${fileFilter(".xlsx,.csv")} onchange="attempt(()=>readCashFile(this))"></label><div id="cashPreview" aria-live="polite"></div>`,
   );
 }
 async function readCashFile(input) {

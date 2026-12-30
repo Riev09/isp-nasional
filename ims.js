@@ -398,6 +398,37 @@ const contacts = (m) =>
     "text",
     "required maxlength=160",
   );
+// Di HP dan tablet, berkas yang tidak cocok dengan saringan hanya tampak abu-abu tanpa penjelasan.
+// Karena itu semua berkas boleh dipilih di sana, lalu diperiksa dan dijelaskan di formulir.
+const fileFilter = (types) => (navigator.maxTouchPoints > 1 ? "" : `accept="${types}"`);
+async function checkPDF(input, max) {
+  const files = [...input.files],
+    label = input.closest("label");
+  let note = label.nextElementSibling;
+  if (!note?.classList.contains("file-note")) {
+    note = Object.assign(document.createElement("div"), { className: "file-note" });
+    note.setAttribute("role", "status");
+    label.after(note);
+  }
+  const show = (bad, text) => {
+    note.classList.toggle("bad", bad);
+    note.textContent = text;
+    if (bad) input.value = "";
+  };
+  if (!files.length) return show(false, "");
+  if (files.length > max) return show(true, `Paling banyak ${max} berkas. Pilih lagi.`);
+  for (const f of files) {
+    if (f.size > 3e6) return show(true, `${f.name} berukuran ${(f.size / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} MB. Batasnya 3 MB.`);
+    let head;
+    try {
+      head = await f.slice(0, 5).text();
+    } catch {
+      return show(true, `${f.name} belum bisa dibaca. Jika tersimpan di iCloud atau Google Drive, unduh dulu ke perangkat, lalu pilih lagi.`);
+    }
+    if (head !== "%PDF-") return show(true, `${f.name} bukan PDF. Simpan atau ekspor dulu sebagai PDF, lalu pilih lagi.`);
+  }
+  show(false, "Terpilih: " + files.map((f) => f.name).join(", "));
+}
 function applyForm(id) {
   const c = site.openings.find((c) => c.id === id),
     preferred = c.slots.find((x) => x.division === openDivision);
@@ -426,18 +457,18 @@ function applyForm(id) {
             )
             .join("") +
           field(
-            "CV · PDF hingga 3 MB",
+            "CV · PDF hingga 3 MB (di simulasi boleh dikosongkan)",
             "cv",
             "",
             "file",
-            'required accept=".pdf"',
+            'onchange="checkPDF(this,1)" ' + fileFilter(".pdf,application/pdf"),
           ) +
           field(
             "Dokumen pendukung · hingga 3 PDF, masing-masing 3 MB",
             "attachments",
             "",
             "file",
-            'multiple accept=".pdf"',
+            'multiple onchange="checkPDF(this,3)" ' + fileFilter(".pdf,application/pdf"),
           ) +
           `<label class="check"><input type="checkbox" name="consent" value="yes" required>Saya setuju data digunakan untuk seleksi dan pendataan pengurus ISP jika bergabung.</label>`,
         "sendApplication",
@@ -762,7 +793,7 @@ function importForm() {
           "sheet",
           "",
           "file",
-          'required accept=".xlsx,.csv"',
+          'required ' + fileFilter(".xlsx,.csv"),
         ),
         "importMembers",
         "Impor anggota",

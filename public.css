@@ -734,3 +734,6 @@ dialog .news-text p { font-size: 15.500px; }
 }
 .isp-public .public-article .byline { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
 @media (min-width: 900px) { .article-page .article-grid > .public-article:first-child:has(.pic):has(.byline) { grid-template-rows: 1fr auto auto auto auto 1fr; } }
+.file-note { font-size: 14px; color: #0b6b58; overflow-wrap: anywhere; }
+.file-note:empty { display: none; }
+.file-note.bad { color: #a72132; }
