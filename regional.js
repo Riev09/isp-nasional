@@ -66,7 +66,8 @@ function legacy(k) {
     $("actions").innerHTML = action(ic(13) + (k === 3 ? "Catat kegiatan" : "Tulis artikel"), "newB(" + k + ")", "primary");
   if (k === 3) {
     const rows = myRows(3).sort((a, b) => b.detail.localeCompare(a.detail));
-    return table(rows.length + " kegiatan", ["Tanggal", "Kegiatan", "Status"], rows.map((o) => tr([humanDate(o.detail), esc(o.t), o.detail >= ims.today ? badge("Akan datang", "tone1") : badge("Selesai", "grey")])));
+    if (job !== 2) $("actions").innerHTML += action(ic(7) + "Instagram dan kontak", "profileForm()");
+    return profileSummary() + table(rows.length + " kegiatan", ["Tanggal", "Kegiatan", "Status", "Foto", ""], rows.map((o) => tr([humanDate(o.detail), esc(o.t), o.detail >= ims.today ? badge("Akan datang", "tone1") : badge("Selesai", "grey"), o.images.length || "—", `<button class="link" aria-label="Foto ${esc(o.t)}" onclick="eventPhotos(${o.id})">${job === 2 ? "Lihat foto" : "Kelola foto"}</button>`])));
   }
   return articleTable();
 }
@@ -142,7 +143,7 @@ function newB(k, sign = 1) {
             field("Jumlah (Rp)", "amount", "", "number", `required min="1" max="1000000000" oninput="cashHint(this.value,${sign})"`) +
             field("Tanggal", "day", ims.today, "date", `required max="${ims.today}"`) +
             `</div><p id="cashHint">Saldo sekarang ${rp(cashTotal())}</p>`
-          : field("Tanggal", "detail", "", "date") + "<p>Kegiatan ini tampil di halaman Kegiatan website publik.</p>"),
+          : field("Tanggal", "detail", "", "date") + photoInput + "<p>Kegiatan dan fotonya langsung tampil di website publik. Kegiatan yang sudah lewat juga boleh dicatat.</p>"),
       "saveB",
       k === 5 ? "Ajukan ke ketua" : "Simpan",
     ),
@@ -156,7 +157,7 @@ function cashHint(amount, sign) {
       : `Saldo menjadi ${rp(left)} jika disetujui`;
 }
 async function saveB(f) {
-  await change("reports", formValues(f), "Tersimpan");
+  await change("reports", f.elements.photos ? await photoData(f) : formValues(f), "Tersimpan");
 }
 function reviewB(id) {
   const o = localRows.find((x) => x.id === id);

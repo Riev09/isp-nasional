@@ -266,7 +266,7 @@ function regionalResults() {
     ? filtered
         .map(
           (r) =>
-            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3>ISP ${esc(r.n)}</h3><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
+            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3><button type="button" class="tile-link" onclick="openRegion(${r.i})">ISP ${esc(r.n)}</button></h3><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
         )
         .join("")
     : '<div class="public-empty"><p>Tidak ada regional yang sesuai dengan pencarian.</p></div>';
@@ -312,6 +312,10 @@ async function route() {
   }
   if (!document.querySelector(".isp-public")) await portal();
   if (hash.startsWith("artikel/")) return showArticle(+hash.slice(8));
+  if (hash.startsWith("isp/")) {
+    const i = site.regions.findIndex((n) => regionSlug(n) === hash.slice(4));
+    if (i >= 0) return showRegion(i);
+  }
   if (hash.startsWith("daftar/") && site.openings.some((c) => c.id === +hash.slice(7))) return showApply(+hash.slice(7));
   const k = +(Object.keys(publicRoutes).find((i) => publicRoutes[i] === hash) ?? 0);
   if (k === 3 || hash === "agenda") {

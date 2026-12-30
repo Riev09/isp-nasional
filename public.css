@@ -758,3 +758,28 @@ dialog .news-text p { font-size: 15.500px; }
 .isp-public #recruitment, .isp-public #agendaBox { scroll-margin-top: 90px; }
 .isp-public .agenda-filter { grid-template-columns: minmax(0, 420px); }
 .isp-public #agendaRows { margin-top: 22px; }
+/* Halaman tiap regional */
+.real .isp-public .region-tile { position: relative; }
+.real .tile-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; letter-spacing: inherit; white-space: normal; }
+.tile-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.region-tile .portal-btn { position: relative; z-index: 1; }
+.isp-public .region-tile:focus-within { border-color: var(--teal); }
+.isp-public .region-page h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.06; letter-spacing: -0.045em; margin: 16px 0 10px; color: var(--navy); }
+.isp-public .region-page h2 { font-size: 26px; letter-spacing: -0.03em; color: var(--navy); margin: 46px 0 14px; }
+.r-open { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.r-contacts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.r-contacts li { background: #eef6f6; border-radius: 14px; padding: 20px; display: grid; gap: 4px; align-content: start; justify-items: start; }
+.isp-public .r-contacts h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.isp-public .r-contacts p { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+.r-contacts a { text-decoration: none; }
+.r-events { list-style: none; margin: 0; padding: 0; }
+.r-events li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 22px; padding: 20px 0; border-top: 1px solid var(--line); }
+.r-events time { color: var(--teal); font-weight: 700; padding-top: 2px; }
+.isp-public .r-events h3 { margin: 0; font-size: 19px; color: var(--navy); }
+.r-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr)); gap: 10px; margin-top: 14px; }
+.real .r-photos button:not(.link) { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #dce6ea; display: block; }
+.r-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.r-big { margin: 0; }
+.r-big img { display: block; max-width: 100%; max-height: 66vh; margin: 0 auto; border-radius: 10px; }
+.r-big figcaption { margin-top: 8px; color: #587080; font-size: 14px; }
+@media (max-width: 600px) { .r-events li { grid-template-columns: minmax(0, 1fr); } }

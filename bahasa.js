@@ -47,6 +47,11 @@ const inggris = {
   "Temukan ISP di sekitarmu.": "Find ISP near you.", "Cari regional dan lihat apakah sedang membuka pendaftaran kepengurusan.": "Look up a chapter and see whether it is accepting committee applications.",
   "Status rekrutmen": "Recruitment status", "Semua regional": "All chapters", "Belum ada rekrutmen terbuka": "No open recruitment yet",
   "Tidak ada regional yang sesuai dengan pencarian.": "No chapters match your search.",
+  // Halaman tiap regional
+  "← Semua regional": "← All chapters", "Hubungi regional": "Contact the chapter", "Kegiatan mendatang": "Upcoming events", "Kegiatan yang lalu": "Past events", "Lihat kegiatan": "See events",
+  "Belum ada kegiatan yang dijadwalkan.": "No events scheduled yet.", "Belum ada kegiatan yang tercatat.": "No events recorded yet.", "Instagram dan kontak regional ini belum diisi.": "This chapter has not added its Instagram or contact details yet.",
+  "Buka Instagram": "Open Instagram", "Kontak": "Contact", "Kirim WhatsApp": "Send a WhatsApp", "Grup komunitas": "Community group", "Grup WhatsApp": "WhatsApp group", "Grup Telegram": "Telegram group", "Gabung grup": "Join the group",
+  "Kontak ini contoh. Di situs sebenarnya tombol ini membuka WhatsApp atau grupnya.": "This is a sample contact. On the real site this button opens WhatsApp or the group.",
   // Artikel
   "Belajar bersama ISP.": "Learn with ISP.", "Jelajahi tulisan dan wawasan yang diterbitkan komunitas.": "Explore writing and insights published by the community. Articles are in Indonesian.",
   "Baca artikel": "Read article", "← Semua artikel": "← All articles", "Artikel lainnya": "More articles",
@@ -138,6 +143,7 @@ const bulan = "Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des,Januari,Februari,
   hari = { Senin: "Monday", Selasa: "Tuesday", Rabu: "Wednesday", Kamis: "Thursday", Jumat: "Friday", Sabtu: "Saturday", Minggu: "Sunday" };
 // Kalimat yang memuat nama, angka, atau tanggal. $ diganti dengan bagian yang tertangkap, yang juga diterjemahkan.
 const polaInggris = [
+  [/^Perbesar foto (\d+)$/, "Enlarge photo $1"],
   [/^Tutup (\d.+)$/, "Closes $1"],
   [/^(\d+) regional$/, "$1 chapters"],
   [/^(\d+) kota cocok$/, "$1 matching cities"],

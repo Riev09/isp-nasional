@@ -207,7 +207,9 @@ function petaMulai() {
       `<b>ISP ${esc(n)}</b> ` +
       (open
         ? "sedang membuka pendaftaran. " + pb("Lihat rekrutmen", `chooseCity(${own})`, "text-action")
-        : "belum membuka rekrutmen.");
+        : "belum membuka rekrutmen.") +
+      " " +
+      pb("Lihat kegiatan", `openRegion(${own})`, "text-action");
   });
   if (calm.matches) $("petaPause").hidden = true;
   size.observe(svg);
