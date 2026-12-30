@@ -138,18 +138,28 @@ function recruitSection() {
   </section>`;
 }
 // Agenda diambil dari menu Kegiatan di dashboard regional.
-let agendaAll = false;
+let agendaAll = false,
+  agendaQuery = "";
+const nextEvents = () => site.agenda.filter((o) => o.day >= site.today);
 function agendaSection() {
-  const rows = site.agenda.filter((o) => o.day >= site.today),
+  return `<div class="section-heading"><h2>Agenda regional</h2></div><div class="recruit-filter agenda-filter"><label><span>Cari event</span><input type="search" id="agendaFind" value="${esc(agendaQuery)}" placeholder="Contoh: kopdar, Yogyakarta…" oninput="agendaQuery=this.value;$('agendaRows').innerHTML=agendaRows()"></label></div><div id="agendaRows" aria-live="polite">${agendaRows()}</div>`;
+}
+function agendaRows() {
+  // Yang dicari adalah teks yang tampil, jadi kata Inggris juga cocok saat bahasa Inggris dipilih.
+  const words = agendaQuery.trim().toLowerCase().split(/\s+/),
+    rows = nextEvents().filter((o) => {
+      const text = `${o.t} ${inLang(o.t)} isp ${regionName(o.region)}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    }),
     shown = agendaAll ? rows : rows.slice(0, 6);
   return rows.length
-    ? `${headingHTML("Agenda regional")}<ul class="agenda-list">${shown
+    ? `<ul class="agenda-list">${shown
         .map((o) => {
           const [d, m] = humanDate(o.day).split(" ");
           return `<li><time datetime="${o.day}"><b>${d}</b>${m}</time><div><h3>${esc(o.t)}</h3><p>ISP ${esc(regionName(o.region))}${contoh()}</p></div></li>`;
         })
-        .join("")}</ul>${rows.length > 6 ? pb(agendaAll ? "Tampilkan lebih sedikit" : `Tampilkan semua (${rows.length})`, "agendaAll=!agendaAll;agendaBox.innerHTML=agendaSection()", "outlined") : ""}`
-    : "";
+        .join("")}</ul>${rows.length > 6 ? pb(agendaAll ? "Tampilkan lebih sedikit" : `Tampilkan semua (${rows.length})`, "agendaAll=!agendaAll;$('agendaRows').innerHTML=agendaRows()", "outlined") : ""}`
+    : "<p>Tidak ada event yang cocok. Coba kata lain atau nama kota.</p>";
 }
 function activityPage() {
   return `<section class="public-inner about-page">
@@ -157,7 +167,7 @@ function activityPage() {
     <div class="program-list">${ispPrograms.map(([icon, title, text]) => `<div><span class="mini-icon">${ic(icon, 23)}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join("")}</div>
   </section>
   ${recruitSection()}
-  ${site.agenda.some((o) => o.day >= site.today) ? `<section class="public-inner" id="agendaBox">${agendaSection()}</section>` : ""}
+  ${nextEvents().length ? `<section class="public-inner" id="agendaBox">${agendaSection()}</section>` : ""}
   <section class="public-inner"><article class="agenda">
     <div class="agenda-date"><b>28</b><span>November 2026</span><small>08.00–12.30 WIB, Yogyakarta</small></div>
     <div><h2>Rencana HUT ke-12 ISP</h2><p>Empowering Generations: Smart Investments & Capital Market Careers.</p>

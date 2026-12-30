@@ -29,7 +29,7 @@ function homePage() {
       <div class="h-ctl"><span id="heroCap">${heroWords[0][4]}</span><button type="button" id="heroPause" onclick="pauseHero(this)">Jeda animasi</button></div>
     </div>
     <div class="h-say"><p>Kenali pasar modal, temukan teman belajar, dan ambil bagian dalam komunitas investor di berbagai regional.</p>
-      <div class="hero-buttons">${pb("Temukan regional", "publicPage(1)", "filled")}${pb("Lihat rekrutmen", "showRecruitment()", "outlined")}</div></div>
+      <div class="hero-buttons">${pb("Temukan regional", "publicPage(1)", "filled")}${pb("Cari event", "showAgenda()", "outlined")}</div></div>
   </div></div>
   <div class="h-nums"><div class="h-in"><dl>
     <div><dt>Tahun ISP berdiri</dt><dd>2014</dd></div>

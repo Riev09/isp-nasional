@@ -756,3 +756,6 @@ dialog .news-text p { font-size: 15.500px; }
 .real .isp-public .lang-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #b6ccd4; border-radius: 8px; background: #fff; color: var(--teal); font-weight: 700; padding: 10px 11px; min-height: 42px; }
 @media (max-width: 540px) { .real .isp-public .lang-btn { padding: 6px 7px; min-height: 36px; font-size: 12px; } .lang-btn svg { display: none; } }
 .isp-public .region-tile .induk { display: block; font-size: 13px; color: var(--muted); margin: 1px 0 3px; }
+.isp-public #recruitment, .isp-public #agendaBox { scroll-margin-top: 90px; }
+.isp-public .agenda-filter { grid-template-columns: minmax(0, 420px); }
+.isp-public #agendaRows { margin-top: 22px; }

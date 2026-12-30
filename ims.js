@@ -218,10 +218,17 @@ function markPublicNav(k) {
   });
 }
 function showRecruitment() {
-  setHash("rekrutmen");
+  showSection("rekrutmen", "Open Recruitment", "recruitment");
+}
+function showAgenda() {
+  showSection("agenda", "Agenda regional", "agendaBox");
+}
+// Bagian di halaman Kegiatan yang punya alamat sendiri.
+function showSection(hash, title, id) {
+  setHash(hash);
   if (publicView !== 5) renderPublic(5);
-  document.title = "Open Recruitment · Investor Saham Pemula";
-  $("recruitment").scrollIntoView({
+  document.title = title + " · Investor Saham Pemula";
+  $(id)?.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "instant"
       : "smooth",
@@ -307,9 +314,9 @@ async function route() {
   if (hash.startsWith("artikel/")) return showArticle(+hash.slice(8));
   if (hash.startsWith("daftar/") && site.openings.some((c) => c.id === +hash.slice(7))) return showApply(+hash.slice(7));
   const k = +(Object.keys(publicRoutes).find((i) => publicRoutes[i] === hash) ?? 0);
-  if (k === 3) {
+  if (k === 3 || hash === "agenda") {
     renderPublic(5);
-    return showRecruitment();
+    return k === 3 ? showRecruitment() : showAgenda();
   }
   renderPublic(k);
   if (inside) loginIMS();
@@ -333,6 +340,7 @@ function renderPublic(k) {
     landing.innerHTML = `<section class="public-inner article-page"><div class="page-intro"><h1>Belajar bersama ISP.</h1><p>Jelajahi tulisan dan wawasan yang diterbitkan komunitas.</p></div>${renderArticles()}</section>`;
   else if (k === 4) landing.innerHTML = aboutPage();
   else if (k === 5) {
+    agendaQuery = "";
     landing.innerHTML = activityPage();
     openDivision = "";
     listOpen();
