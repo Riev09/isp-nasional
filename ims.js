@@ -228,10 +228,7 @@ function renderArticles(limit = site.articles.length) {
     ? '<div class="article-grid">' +
         site.articles
           .slice(0, limit)
-          .map(
-            (a, i) =>
-              `<article class="public-article"><div class="article-meta">${ic(4, 18)} ISP ${esc(regionName(a.region))}${contoh()}</div><h3>${esc(a.t)}</h3><p>${esc((a.detail || "").slice(0, 125))}${(a.detail || "").length > 125 ? "…" : ""}</p>${pb("Baca artikel " + ic(16, 16), "readPost(" + i + ")", "text-action")}</article>`,
-          )
+          .map(articleCard)
           .join("") +
         "</div>"
     : '<div class="public-empty"><div class="mini-icon">' +
@@ -302,6 +299,7 @@ async function route() {
     return dash(Math.max(0, dashRoutes.indexOf(hash.slice(9))));
   }
   if (!document.querySelector(".isp-public")) await portal();
+  if (hash.startsWith("artikel/")) return showArticle(+hash.slice(8));
   const k = +(Object.keys(publicRoutes).find((i) => publicRoutes[i] === hash) ?? 0);
   if (k === 3) {
     renderPublic(5);
@@ -340,10 +338,6 @@ function renderPublic(k) {
   }
 }
 
-function readPost(i) {
-  let a = site.articles[i];
-  modal(esc(a.t), '<div class="prose">' + esc(a.detail) + "</div>");
-}
 let openDivision = "";
 function pickDivision(i) {
   openDivision = ispDivisions[i] || "";

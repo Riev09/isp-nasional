@@ -129,7 +129,8 @@ function iscaPage() {
   );
 }
 function newB(k, sign = 1) {
-  const label = k === 3 ? "Nama kegiatan" : k === 4 ? "Judul artikel" : "Keterangan";
+  if (k === 4) return articleForm();
+  const label = k === 3 ? "Nama kegiatan" : "Keterangan";
   modal(
     k === 5 ? (sign > 0 ? "Catat pemasukan" : "Catat pengeluaran") : modules[k] + " · " + esc(regionName(bIndex)),
     form(
@@ -141,11 +142,9 @@ function newB(k, sign = 1) {
             field("Jumlah (Rp)", "amount", "", "number", `required min="1" max="1000000000" oninput="cashHint(this.value,${sign})"`) +
             field("Tanggal", "day", ims.today, "date", `required max="${ims.today}"`) +
             `</div><p id="cashHint">Saldo sekarang ${rp(cashTotal())}</p>`
-          : k === 4
-            ? area("Isi artikel", "detail", "", 'required maxlength="8000"')
-            : field("Tanggal", "detail", "", "date") + "<p>Kegiatan ini tampil di halaman Kegiatan website publik.</p>"),
+          : field("Tanggal", "detail", "", "date") + "<p>Kegiatan ini tampil di halaman Kegiatan website publik.</p>"),
       "saveB",
-      k === 5 || (k === 4 && job) ? "Ajukan ke ketua" : k === 4 ? "Ajukan ke nasional" : "Simpan",
+      k === 5 ? "Ajukan ke ketua" : "Simpan",
     ),
   );
 }
@@ -167,7 +166,7 @@ function reviewB(id) {
   modal(
     esc(o.t),
     `<div class="row wrap">${stateBadge(o)}<span class="muted">ISP ${esc(regionName(o.i))} · ${rowDate(o)}${o.k === 5 ? " · " + cashSource(o) : ""} · ${esc(o.author)}</span></div>` +
-      (o.k === 5 ? `<p class="big">${signed(o.v)}</p>` : o.k === 4 ? `<div class="prose">${esc(o.detail)}</div>` : "") +
+      (o.k === 5 ? `<p class="big">${signed(o.v)}</p>` : o.k === 4 ? `<div class="news">${articleBody(o)}</div>` : "") +
       (o.reason ? `<div class="info"><b>Alasan ${o.state === "Dibatalkan" ? "pembatalan" : "penolakan"}</b><p>${esc(o.reason)}</p></div>` : "") +
       (national && o.batch && o.state === "Disetujui"
         ? action(o.batch.startsWith("Impor") ? "Batalkan seluruh impor ini" : "Batalkan transaksi", `voidForm(${o.id})`)
@@ -179,6 +178,7 @@ function reviewB(id) {
           `<button id="noB" disabled onclick="attempt(()=>decide(${id},false))">Tolak</button>`
         : ""),
   );
+  if (o.k === 4) box.classList.add("wide");
 }
 async function decide(id, approve) {
   await change("reports/" + id, { approve, reason: $("reasonB")?.value || "" }, approve ? "Disetujui" : "Ditolak, alasan dikirim ke pengaju");

@@ -699,3 +699,36 @@
 .isp-public .division-filter button:hover { border-color: var(--teal); color: var(--teal); }
 .isp-public .division-filter button[aria-pressed="true"], .isp-public .division-filter button[aria-pressed="true"]:hover { border-color: var(--teal); background: var(--teal); color: #fff; }
 .real .isp-public a.portal-btn { text-decoration: none; gap: 5px; }
+/* Artikel bergambar */
+.public-article { overflow: hidden; }
+.public-article .pic { width: calc(100% + 48px); max-width: none; margin: -24px -24px 6px; aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer; background: #e4f3f3; }
+.news { max-width: 760px; margin: auto; }
+.news h1 { font-size: clamp(29px, 4.4vw, 46px); line-height: 1.14; letter-spacing: -0.03em; margin: 18px 0 12px; color: #092f44; overflow-wrap: anywhere; }
+.news-meta { font-size: 15px; margin: 0 0 24px; }
+.news figure { margin: 28px 0; }
+.news figure.cover { margin-top: 0; }
+.news figure img { display: block; width: 100%; max-height: 640px; object-fit: contain; border-radius: 12px; background: #eef3f6; }
+.news figcaption { font-size: 13.500px; line-height: 1.5; color: #52647b; margin-top: 9px; }
+.news-text p { font-size: 17.500px; line-height: 1.75; color: #22344d; margin: 0 0 20px; white-space: pre-line; overflow-wrap: anywhere; }
+dialog .news h1 { font-size: 27px; }
+dialog .news-text p { font-size: 15.500px; }
+.shot-field, #bodyShots { display: grid; gap: 8px; }
+.shot { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; border: 1px solid #e2e7f0; border-radius: 12px; }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.form label.pick { display: inline-flex; width: fit-content; position: relative; cursor: pointer; font-weight: 600; color: #086582; }
+.form label.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.form label.pick:focus-within { outline: 2px solid #086582; outline-offset: 2px; }
+#articlePreview:not(:empty) { border-top: 1px solid #e2e7f0; padding-top: 6px; }
+@media (min-width: 900px) {
+  .article-page .article-grid > .public-article:first-child:has(.pic) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 30px; }
+  .article-page .public-article:first-child .pic { grid-row: 1 / -1; width: calc(100% + 24px); height: calc(100% + 48px); margin: -24px 0 -24px -24px; }
+  .article-page .public-article:first-child:has(.pic) > :not(.pic) { grid-column: 2; }
+  .article-page .public-article:first-child:has(.pic) .article-meta { align-self: end; }
+  .article-page .public-article:first-child:has(.pic) .text-action { align-self: start; justify-self: start; margin: 0; }
+  .article-page .public-article:first-child:has(.pic) h3 { font-size: 30px; }
+}
+@media (max-width: 540px) {
+  .public-article .pic { width: calc(100% + 38px); margin: -19px -19px 4px; }
+  .shot { grid-template-columns: 84px minmax(0, 1fr); }
+  .news-text p { font-size: 16.500px; }
+}
