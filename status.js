@@ -11,7 +11,6 @@ const scheduleRows = (list) =>
   });
 const factsHTML = (rows) =>
   `<dl class="st-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
-const splitCode = (c) => c.match(/.{4}/g).join("-");
 const positionText = (c) => c.position + ", Divisi " + c.division;
 let receipt = null;
 
@@ -27,7 +26,7 @@ function confirmationPage(c) {
   const region = "ISP " + esc(regionName(c.region));
   return `<div class="st"><div class="st-top"><div class="h-in">
     <div class="st-lead"><p class="st-step">${ic(17, 20)} Simulasi, tidak ada yang terkirim</p><h1>Begini tampilan setelah mendaftar.</h1><p>Di situs yang sebenarnya, pendaftar menerima kode pribadi di sini untuk mengecek status.</p></div>
-    <div class="st-card"><h2>Kode pribadi</h2><code class="st-code receipt">${splitCode(c.code)}</code>
+    <div class="st-card"><h2>Kode pribadi</h2><code class="st-code receipt">${esc(c.code)}</code>
       <div class="st-buttons">${pb("Salin kode", "copyCode(this)", "filled")}${pb("Unduh bukti", "downloadReceipt()", "outlined")}</div><p role="status" id="codeNote">Simpan bersama email pendaftaranmu.</p></div>
   </div></div>
   <div class="h-in" style="padding-top:52px"><h2 class="st-h">Yang terjadi selanjutnya</h2><ol class="st-next"><li><span>Sampai ${humanDate(c.end)}</span><h3>Pendaftaran masih dibuka</h3><p>Tidak ada yang perlu kamu lakukan. Berkasmu sudah masuk.</p></li>${scheduleRows(c.stages)
@@ -41,7 +40,7 @@ function confirmationPage(c) {
 }
 async function copyCode(btn) {
   try {
-    await navigator.clipboard.writeText(splitCode(receipt.code));
+    await navigator.clipboard.writeText(receipt.code);
     btn.textContent = "Kode tersalin";
     $("codeNote").textContent = "Kode tersalin. Tempel di tempat yang aman.";
   } catch {
@@ -58,7 +57,7 @@ function downloadReceipt() {
       "Posisi: " + positionText(c),
       "Email: " + c.email,
       "Dikirim: " + c.sent.toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "long", timeStyle: "short" }) + " WIB",
-      "Kode pribadi: " + splitCode(c.code),
+      "Kode pribadi: " + c.code,
       "",
       "Cek status memakai email dan kode ini. Jangan bagikan kode ke orang lain.",
     ].map(inLang).join("\r\n");
@@ -71,7 +70,7 @@ function downloadReceipt() {
 function trackPage() {
   $("landing").innerHTML = `<div class="st"><div class="st-top"><div class="h-in">
     <div class="st-lead"><h1>Cek status pendaftaran</h1><p>Lihat tahap seleksimu, jadwal wawancara, dan apa yang perlu kamu siapkan.</p></div>
-    <div class="st-card"><form class="form" onsubmit="lookup(event)"><p>Versi simulasi. Isi email dan kode apa saja untuk melihat contoh hasilnya.</p><p id="trackIssue" role="alert" hidden></p>${field("Email pendaftaran", "email", "", "email", 'required autocomplete="email"')}<label>Kode pribadi<input name="code" required autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="80"><small>8 huruf dan angka dari halaman konfirmasi, contohnya K7MP-4XQR. Huruf kecil dan tanda hubung tidak masalah.</small></label><button class="primary">Lihat status</button></form></div>
+    <div class="st-card"><form class="form" onsubmit="lookup(event)"><p>Versi simulasi. Isi email dan kode apa saja untuk melihat contoh hasilnya.</p><p id="trackIssue" role="alert" hidden></p>${field("Email pendaftaran", "email", "", "email", 'required autocomplete="email"')}<label>Kode pribadi<input name="code" required autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="80"><small>Kode lengkap dari halaman konfirmasi, contohnya JOG-015-30-K7MP. Huruf kecil dan tanda hubung tidak masalah.</small></label><button class="primary">Lihat status</button></form></div>
   </div></div><div class="h-in st-help"><div><h2>Kode hilang?</h2><p>Kode tidak bisa dikirim ulang otomatis. Hubungi pengurus regional tempat kamu mendaftar.</p></div><div><h2>Belum mendaftar?</h2><p>Lihat regional yang sedang membuka pendaftaran.</p>${pb("Lihat rekrutmen " + ic(16, 16), "showRecruitment()", "text-action")}</div><div><h2>Mendaftar lebih dari sekali?</h2><p>Setiap pendaftaran punya kode sendiri. Pakai kode dari rekrutmen yang ingin kamu cek.</p></div></div></div>`;
 }
 async function lookup(event) {

@@ -112,7 +112,7 @@ body.publik { background: #fff; overflow-x: clip; }
 .isp-public .st-card p, .isp-public .st-card small { margin: 0; color: #4a6474; font-size: 15px; }
 .isp-public .st-card .st-big { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 800; color: var(--navy); }
 .st-card > div + div { padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.real .st-code { display: block; padding: 18px 10px; border-radius: 10px; background: #e6f1f2; color: var(--navy); text-align: center; letter-spacing: .06em; font: 700 clamp(28px, 3.6vw, 40px)/1.35 Consolas, "Courier New", monospace; user-select: all; }
+.real .st-code { display: block; padding: 18px 10px; border-radius: 10px; background: #e6f1f2; color: var(--navy); text-align: center; letter-spacing: .02em; font: 700 clamp(20px, 2.5vw, 30px)/1.35 Consolas, "Courier New", monospace; user-select: all; }
 .st-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .real .isp-public .st-card .portal-btn, .real .st-card .form .primary { flex: 1 1 140px; justify-content: center; min-height: 48px; font-size: 15px; }
 .st-body { display: flex; flex-wrap: wrap; gap: 40px 64px; padding-block: 52px 60px; }

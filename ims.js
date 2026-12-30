@@ -14,6 +14,8 @@ const mid = (id) => "ISP-" + String(id).padStart(6, "0");
 const formValues = (f) => Object.fromEntries(new FormData(f));
 const regionName = (r) =>
   r == null ? "Nasional" : (site.regions || ims.regions)[r];
+// Nomor induk regional, misalnya "30 · JOG". Daftarnya ada di induk.py.
+const indukText = (r) => site.induk[r][1] + " · " + site.induk[r][0];
 const periodName = (id) => ims.terms.find((t) => t.id === id)?.name || "—";
 const humanDate = (d) =>
   new Date(d + "T00:00:00").toLocaleDateString("id-ID", {
@@ -248,7 +250,7 @@ function regionalResults() {
       count: site.openings.filter((o) => o.region === i).length,
     }))
     .filter(
-      (r) => ("isp " + r.n.toLowerCase()).includes(q) && (!only || r.count),
+      (r) => `isp ${r.n} ${site.induk[r.i].join(" ")}`.toLowerCase().includes(q) && (!only || r.count),
     );
   $("regionCount").textContent = filtered.length + " regional";
   if (q || only) peta.find(filtered.map((r) => r.n));
@@ -257,7 +259,7 @@ function regionalResults() {
     ? filtered
         .map(
           (r) =>
-            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3>ISP ${esc(r.n)}</h3><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
+            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3>ISP ${esc(r.n)}</h3><small class="induk">No. induk ${indukText(r.i)}</small><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
         )
         .join("")
     : '<div class="public-empty"><p>Tidak ada regional yang sesuai dengan pencarian.</p></div>';
@@ -1090,7 +1092,7 @@ function candidateRows(i) {
     rows.map((x) => {
       let slot = c.slots.find((s) => s.id === x.slot);
       return tr([
-        esc(x.name) + "<small>" + stamp(x.stamp) + "</small>",
+        esc(x.name) + "<small>" + x.number + " · " + stamp(x.stamp) + "</small>",
         esc(slot.division + " · " + slot.position),
         stageBadge(x.stage),
         x.score ?? "—",
@@ -1120,7 +1122,7 @@ async function reviewCandidate(id) {
     area("Catatan internal", "notes", x.notes, "maxlength=4000");
   wideModal(
     esc(x.name),
-    `<div>${stageBadge(x.stage)}<p>${esc(slot.division + " · " + slot.position)} · ${esc(x.institution)}</p><p>${esc(x.email)} · +${esc(x.phone)}</p></div><div class="row wrap">${x.documents.map((d) => `<a class="btn" href="/api/files/${d.id}">${ic(15, 16)}${esc(d.kind)}</a>`).join("")}</div>${c.questions.map((q, i) => `<div><b>${esc(q)}</b><p class="prose">${esc(x.answers[i])}</p></div>`).join("")}` +
+    `<div>${stageBadge(x.stage)}<p>No. pendaftar <b>${x.number}</b></p><p>${esc(slot.division + " · " + slot.position)} · ${esc(x.institution)}</p><p>${esc(x.email)} · +${esc(x.phone)}</p></div><div class="row wrap">${x.documents.map((d) => `<a class="btn" href="/api/files/${d.id}">${ic(15, 16)}${esc(d.kind)}</a>`).join("")}</div>${c.questions.map((q, i) => `<div><b>${esc(q)}</b><p class="prose">${esc(x.answers[i])}</p></div>`).join("")}` +
       (x.stage === 5
         ? `<p>${mid(x.member)} · Nilai ${x.score ?? "—"}</p><p class="prose">${esc(x.notes)}</p>`
         : form(review, "saveReview", "Simpan penilaian & status")) +

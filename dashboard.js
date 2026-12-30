@@ -143,7 +143,7 @@ function regionTable() {
   const { by, up } = regionSort;
   const rows = ims.regions
     .map((_, i) => regionState(i))
-    .filter((r) => (!regionMode || (regionMode === 1 ? r.level < 4 : r.open)) && r.name.toLowerCase().includes(regionQuery))
+    .filter((r) => (!regionMode || (regionMode === 1 ? r.level < 4 : r.open)) && `${r.name} ${site.induk[r.i].join(" ")}`.toLowerCase().includes(regionQuery))
     .sort((a, b) => (a[by] < b[by] ? -1 : a[by] > b[by] ? 1 : 0) * (up ? 1 : -1) || a.name.localeCompare(b.name));
   if (!$("regionBody"))
     $("regionTable").innerHTML =
@@ -163,7 +163,7 @@ function regionTable() {
   $("regionBody").innerHTML =
     rows
       .map((r) =>
-        tr([`<b>${esc(r.name)}</b>`, badge(r.label, r.tone), r.active, r.fresh, r.officers, r.applicants, r.accepted, r.until ? humanDate(r.until) : "—", action("Struktur", `structure(${r.i})`, "link")]),
+        tr([`<b>${esc(r.name)}</b><small>No. induk ${indukText(r.i)}</small>`, badge(r.label, r.tone), r.active, r.fresh, r.officers, r.applicants, r.accepted, r.until ? humanDate(r.until) : "—", action("Struktur", `structure(${r.i})`, "link")]),
       )
       .join("") || '<tr><td colspan="9">Tidak ada regional yang cocok.</td></tr>';
 }
@@ -241,7 +241,7 @@ function secretaryOverview() {
       .filter((o) => o.state === "Ditolak" && o.author === ims.user)
       .map((o) => taskRow("Artikel ditolak: " + esc(o.t), "Alasan: " + esc(o.reason || "tidak dicatat"), action("Lihat", `reviewB(${o.id})`))),
   ].filter(Boolean);
-  setHeading(tasks.length ? "Yang perlu kamu urus" : "Tidak ada tugas yang menunggu", `ISP ${regionName(bIndex)}, ${longToday()}`);
+  setHeading(tasks.length ? "Yang perlu kamu urus" : "Tidak ada tugas yang menunggu", `ISP ${regionName(bIndex)} (no. induk ${indukText(bIndex)}), ${longToday()}`);
   $("actions").innerHTML =
     action(ic(13) + "Tambah anggota", "dash(2);memberForm()") + action(ic(3) + "Catat kegiatan", "newB(3)") + action(ic(4) + "Tulis artikel", "newB(4)", "primary");
   $("panel").innerHTML =
