@@ -33,7 +33,7 @@ function homePage() {
   </div></div>
   <div class="h-nums"><div class="h-in"><dl>
     <div><dt>Tahun ISP berdiri</dt><dd>2014</dd></div>
-    <div><dt>Regional terdaftar di IMS</dt><dd data-n="${site.regions.length}">${site.regions.length}</dd></div>
+    <div><dt>Regional aktif</dt><dd data-n="${site.regions.length}">${site.regions.length}</dd></div>
     <div><dt>Pengurus di seluruh jaringan</dt><dd data-n="1000" data-s="+">1.000+</dd></div>
     <div><dt>Partisipan media sosial</dt><dd data-n="300000" data-s="+">300.000+</dd></div>
   </dl><p>Jumlah pengurus dan partisipan menurut data ISP per November 2026.</p></div></div>
@@ -83,8 +83,7 @@ function slideReel(d) {
 }
 function findCity() {
   const q = $("homeCity").value.trim().toLowerCase(),
-    all = [...new Set([...site.regions, ...petaKota.map(([n]) => n), ...petaLuar])],
-    hit = q ? all.filter((n) => n.toLowerCase().includes(q)) : [];
+    hit = q ? site.regions.filter((n) => n.toLowerCase().includes(q)) : [];
   peta.find(q ? hit : null);
   $("homeCityResult").textContent = !q
     ? ""
@@ -92,7 +91,7 @@ function findCity() {
       ? hit.length + " kota cocok"
       : hit.length
         ? "Ada di " + hit.join(", ")
-        : "Belum ada ISP di kota itu";
+        : "Belum ada regional aktif di kota itu";
 }
 function countUp(el) {
   const end = +el.dataset.n,

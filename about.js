@@ -116,7 +116,7 @@ function aboutPage() {
   <section class="public-inner" id="pengurus">${headingHTML("Pengurus Utama ISP Nasional")}${peopleHTML(ispBoard, "board")}</section>
   <section class="public-inner">${headingHTML("Sebaran ISP", "Pilih wilayah untuk melihat daftar kotanya.")}
     <div class="network">${ispNetwork.map(([area, cities], i) => `<details ${i ? "" : "open"}><summary><b>${area}</b><span>${cities.length}</span></summary><p>${cities.join(", ")}</p></details>`).join("")}</div>
-    ${pb("Cari regional di IMS " + ic(16, 16), "publicPage(1)", "text-action")}
+    ${pb("Lihat regional aktif " + ic(16, 16), "publicPage(1)", "text-action")}
   </section>
   <section class="public-inner" id="media-sosial">${headingHTML("ISP di media sosial")}
     <ul class="social">${ispSocial.map(([place, account, n, unit, url]) => `<li><b>${place}</b><span>${url ? `<a href="${url}" target="_blank" rel="noopener">${account}</a>` : account}</span><strong>${n} <small>${unit}</small></strong></li>`).join("")}</ul>

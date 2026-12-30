@@ -15,27 +15,34 @@ const petaWilayah = {
   Sulawesi: [488, 90, 142, 154],
   "Maluku & Papua": [650, 120, 298, 150],
 };
-const petaLuar = ["Jepang", "Hong Kong"];
+const petaLuar = ["Jepang"];
+// Peta hanya menampilkan regional aktif, yaitu yang terdaftar di IMS. Kota lain di petaKota disimpan untuk regional berikutnya.
+const petaTitik = () => petaKota.filter(([n]) => site.regions.includes(n));
+// Wilayah tanpa regional aktif tidak ditawarkan.
+const petaPilihan = () =>
+  Object.keys(petaWilayah).filter((w) => {
+    const [x, y, wide, high] = petaWilayah[w];
+    return petaTitik().some((p) => p[1] >= x && p[1] <= x + wide && p[2] >= y && p[2] <= y + high);
+  });
 let peta;
 
 function petaHTML() {
   const open = new Set(site.openings.map((o) => regionName(o.region)));
-  const dots = petaKota
-    .map(([n, x, y]) => ({ n, x, y, own: site.regions.includes(n), open: open.has(n) }))
-    .sort((a, b) => a.own - b.own);
+  const dots = petaTitik().map(([n, x, y]) => ({ n, x, y, open: open.has(n) })),
+    abroad = petaLuar.filter((n) => site.regions.includes(n));
   return `<div class="peta" id="peta">
-    <div class="peta-bar"><div class="peta-chips" role="group" aria-label="Pilih wilayah peta">${Object.keys(petaWilayah)
+    <div class="peta-bar"><div class="peta-chips" role="group" aria-label="Pilih wilayah peta">${petaPilihan()
       .map((w, i) => `<button type="button" aria-pressed="${!i}" data-w="${esc(w)}" onclick="peta.pick(this.dataset.w)">${esc(w)}</button>`)
       .join("")}</div><button type="button" id="petaPause" onclick="peta.toggle()">Jeda animasi</button></div>
-    <div class="peta-view"><svg id="petaSvg" viewBox="0 0 950 372" role="img" aria-label="Peta Indonesia dengan ${petaKota.length} titik lokasi ISP. Daftar kotanya ada di halaman Regional dan Tentang.">
+    <div class="peta-view"><svg id="petaSvg" viewBox="0 0 950 372" role="img" aria-label="Peta Indonesia dengan ${dots.length} regional ISP yang aktif. Daftarnya ada di halaman Regional.">
       <path class="p-near" d="${petaTetangga}"/><path class="p-land" pathLength="1" d="${petaDarat}"/>
       <g>${dots
         .map(
           (d) =>
-            `<g class="p-dot${d.own ? " own" : ""}${d.open ? " open" : ""}" data-city="${d.n}" transform="translate(${d.x} ${d.y})" style="--t:${(0.5 + d.x / 620).toFixed(2)}s">${d.open ? '<circle class="p-ring"/>' : ""}<circle class="p-core"/><circle class="p-hit"/></g>`,
+            `<g class="p-dot own${d.open ? " open" : ""}" data-city="${d.n}" transform="translate(${d.x} ${d.y})" style="--t:${(0.5 + d.x / 620).toFixed(2)}s">${d.open ? '<circle class="p-ring"/>' : ""}<circle class="p-core"/><circle class="p-hit"/></g>`,
         )
         .join("")}</g></svg><div id="petaNama" aria-hidden="true"></div></div>
-    <div class="peta-foot"><ul><li><i class="own"></i>Regional di IMS</li><li><i class="own open"></i>Pendaftaran terbuka</li><li><i></i>Kota lain dalam jaringan ISP</li></ul><p id="petaInfo">Di luar negeri: ${petaLuar.join(" dan ")}.</p></div>
+    <div class="peta-foot"><ul><li><i class="own"></i>Regional aktif</li><li><i class="own open"></i>Pendaftaran terbuka</li></ul><p id="petaInfo">${abroad.length ? `Di luar negeri: ${abroad.join(" dan ")}.` : ""}</p></div>
   </div>`;
 }
 function petaMulai() {
@@ -43,7 +50,7 @@ function petaMulai() {
   const root = $("peta"),
     svg = $("petaSvg"),
     host = $("petaNama"),
-    names = Object.keys(petaWilayah);
+    names = petaPilihan();
   let box = petaWilayah.Semua,
     shown = null,
     target = null,
@@ -72,16 +79,14 @@ function petaMulai() {
       whole = shown[2] > 600,
       taken = [];
     host.replaceChildren();
-    const rows = petaKota
-      .map(([n, x, y]) => ({ n, x: (x - shown[0]) * k, y: (y - shown[1]) * k, own: site.regions.includes(n) }))
+    const rows = petaTitik()
+      .map(([n, x, y]) => ({ n, x: (x - shown[0]) * k, y: (y - shown[1]) * k }))
       .filter((r) => r.x > 0 && r.y > 0 && r.x < W && r.y < H);
-    const wanted = rows
-      .filter((r) => (target ? target.has(r.n) : !whole || (r.own && W > 700)))
-      .sort((a, b) => b.own - a.own);
+    const wanted = rows.filter((r) => (target ? target.has(r.n) : !whole || W > 700));
     for (const r of wanted) {
       const el = document.createElement("span");
       el.textContent = r.n;
-      if (r.own) el.className = "own";
+      el.className = "own";
       host.append(el);
       const w = el.offsetWidth,
         h = el.offsetHeight;
@@ -170,7 +175,7 @@ function petaMulai() {
     },
     // Sorot kota yang cocok dengan pencarian. null menghapus sorotan.
     find(list) {
-      const pts = petaKota.filter(([n]) => list?.includes(n));
+      const pts = petaTitik().filter(([n]) => list?.includes(n));
       mark(list);
       setPlaying(false);
       press(list ? "" : "Semua");
@@ -199,12 +204,10 @@ function petaMulai() {
       open = site.openings.some((o) => o.region === own);
     peta.find([n]);
     $("petaInfo").innerHTML =
-      `<b>${own < 0 ? "" : "ISP "}${esc(n)}</b> ` +
-      (own < 0
-        ? "termasuk jaringan ISP, tetapi belum terdaftar di IMS."
-        : open
-          ? "sedang membuka pendaftaran. " + pb("Lihat rekrutmen", `chooseCity(${own})`, "text-action")
-          : "belum membuka rekrutmen.");
+      `<b>ISP ${esc(n)}</b> ` +
+      (open
+        ? "sedang membuka pendaftaran. " + pb("Lihat rekrutmen", `chooseCity(${own})`, "text-action")
+        : "belum membuka rekrutmen.");
   });
   if (calm.matches) $("petaPause").hidden = true;
   size.observe(svg);

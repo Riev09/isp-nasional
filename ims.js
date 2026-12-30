@@ -14,8 +14,8 @@ const mid = (id) => "ISP-" + String(id).padStart(6, "0");
 const formValues = (f) => Object.fromEntries(new FormData(f));
 const regionName = (r) =>
   r == null ? "Nasional" : (site.regions || ims.regions)[r];
-// Nomor induk regional, misalnya "30 · JOG". Daftarnya ada di induk.py.
-const indukText = (r) => site.induk[r][1] + " · " + site.induk[r][0];
+// Nomor induk regional, misalnya "30 · JOG". Daftarnya ada di induk.py. Hanya untuk dashboard, bukan website publik.
+const indukText = (r) => ims.induk[r][1] + " · " + ims.induk[r][0];
 const periodName = (id) => ims.terms.find((t) => t.id === id)?.name || "—";
 const humanDate = (d) =>
   new Date(d + "T00:00:00").toLocaleDateString("id-ID", {
@@ -257,7 +257,7 @@ function regionalResults() {
       count: site.openings.filter((o) => o.region === i).length,
     }))
     .filter(
-      (r) => `isp ${r.n} ${site.induk[r.i].join(" ")}`.toLowerCase().includes(q) && (!only || r.count),
+      (r) => ("isp " + r.n.toLowerCase()).includes(q) && (!only || r.count),
     );
   $("regionCount").textContent = filtered.length + " regional";
   if (q || only) peta.find(filtered.map((r) => r.n));
@@ -266,7 +266,7 @@ function regionalResults() {
     ? filtered
         .map(
           (r) =>
-            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3>ISP ${esc(r.n)}</h3><small class="induk">No. induk ${indukText(r.i)}</small><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
+            `<article class="region-tile"><div class="mini-icon">${ic(1, 21)}</div><div><h3>ISP ${esc(r.n)}</h3><p>${r.count ? '<span class="availability"><i></i> Pendaftaran terbuka</span>' : "Belum ada rekrutmen terbuka"}</p></div>${r.count ? pb("Lihat rekrutmen", "chooseCity(" + r.i + ")", "text-action") : ""}</article>`,
         )
         .join("")
     : '<div class="public-empty"><p>Tidak ada regional yang sesuai dengan pencarian.</p></div>';

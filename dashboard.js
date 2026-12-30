@@ -143,7 +143,7 @@ function regionTable() {
   const { by, up } = regionSort;
   const rows = ims.regions
     .map((_, i) => regionState(i))
-    .filter((r) => (!regionMode || (regionMode === 1 ? r.level < 4 : r.open)) && `${r.name} ${site.induk[r.i].join(" ")}`.toLowerCase().includes(regionQuery))
+    .filter((r) => (!regionMode || (regionMode === 1 ? r.level < 4 : r.open)) && `${r.name} ${ims.induk[r.i].join(" ")}`.toLowerCase().includes(regionQuery))
     .sort((a, b) => (a[by] < b[by] ? -1 : a[by] > b[by] ? 1 : 0) * (up ? 1 : -1) || a.name.localeCompare(b.name));
   if (!$("regionBody"))
     $("regionTable").innerHTML =
