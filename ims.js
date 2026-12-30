@@ -35,6 +35,8 @@ const area = (title, name, v = "", extra = "required") =>
   `<label>${title}<textarea name="${name}" ${extra}>${esc(v)}</textarea></label>`;
 const selectField = (title, name, opts, extra = "") =>
   `<label>${title}<select name="${name}" ${extra}>${opts}</select></label>`;
+// Divisi kepengurusan ISP, dipakai di open recruitment dan sebagai saran di data anggota.
+const ispDivisions = ["Sekretaris", "Bendahara", "Education", "Research", "Media", "Event", "HR", "Public Relations"];
 const badge = (t, tone = "") => `<span class="tag ${tone}">${esc(t)}</span>`;
 const stageBadge = (i) =>
   badge(stages[i], i === 4 ? "grey" : i === 3 || i === 5 ? "green" : "");
@@ -326,6 +328,7 @@ function renderPublic(k) {
   else if (k === 4) landing.innerHTML = aboutPage();
   else if (k === 5) {
     landing.innerHTML = activityPage();
+    openDivision = "";
     listOpen();
   }
   else if (k === 6) trackPage();
@@ -339,14 +342,24 @@ function readPost(i) {
   let a = site.articles[i];
   modal(esc(a.t), '<div class="prose">' + esc(a.detail) + "</div>");
 }
+let openDivision = "";
+function pickDivision(i) {
+  openDivision = ispDivisions[i] || "";
+  document
+    .querySelectorAll("#divisionFilter button")
+    .forEach((b, n) => b.setAttribute("aria-pressed", n === i + 1));
+  listOpen();
+}
 function listOpen() {
   const i = $("cityFilter").value,
     query = $("jobFilter").value.trim().toLowerCase();
   const cards = site.openings.filter(
     (c) =>
       (i === "" || c.region === +i) &&
-      c.slots.some((x) =>
-        (x.division + " " + x.position).toLowerCase().includes(query),
+      c.slots.some(
+        (x) =>
+          (!openDivision || x.division === openDivision) &&
+          (x.division + " " + x.position).toLowerCase().includes(query),
       ),
   );
   $("openList").innerHTML = cards.length
@@ -366,7 +379,7 @@ function listOpen() {
         : "Belum ada pendaftaran terbuka") +
       "</h2><p>" +
       (site.openings.length
-        ? "Coba ubah regional atau kata pencarian."
+        ? "Coba ubah regional, divisi, atau kata pencarian."
         : "Saat regional membuka pendaftaran, posisi yang tersedia akan muncul di sini.") +
       "</p></div>";
 }
@@ -390,7 +403,8 @@ const contacts = (m) =>
     "required maxlength=160",
   );
 function applyForm(id) {
-  const c = site.openings.find((c) => c.id === id);
+  const c = site.openings.find((c) => c.id === id),
+    preferred = c.slots.find((x) => x.division === openDivision);
   wideModal(
     esc(c.title),
     `<p class="hold">Versi simulasi. Isian tidak dikirim atau disimpan, jadi jangan masukkan data asli.</p><p>ISP ${esc(regionName(c.region))} · ${spanHTML(c)} WIB</p><div class="pair info"><div><b>Persyaratan</b><div class="prose">${esc(c.requirements)}</div></div><div><b>Jadwal seleksi</b>${listHTML(c.stages)}</div></div>` +
@@ -404,6 +418,7 @@ function applyForm(id) {
                 opt(
                   x.id,
                   x.division + " · " + x.position + " (kuota " + x.quota + ")",
+                  preferred?.id,
                 ),
               )
               .join(""),
@@ -777,9 +792,13 @@ const labelsHTML = () =>
   ["division", "position"]
     .map(
       (kind) =>
-        `<datalist id="${kind}">${ims.labels
-          .filter((x) => x.kind === kind)
-          .map((x) => opt(x.name, x.name))
+        `<datalist id="${kind}">${[
+          ...new Set([
+            ...(kind === "division" ? ispDivisions : []),
+            ...ims.labels.filter((x) => x.kind === kind).map((x) => x.name),
+          ]),
+        ]
+          .map((x) => opt(x, x))
           .join("")}</datalist>`,
     )
     .join("");
@@ -931,7 +950,9 @@ function toggleCampaign() {
   );
 }
 function slotFields(x = {}) {
-  return `<div class="slot">${assignment(x, "required")}${field("Kuota", "quota", x.quota || 1, "number", "required min=1 max=10000")}${action("Hapus", "this.parentElement.remove()", "link")}</div>`;
+  // Divisi lama di luar daftar tetap bisa dipilih saat rekrutmennya diedit.
+  const names = [...new Set([...ispDivisions, x.division].filter(Boolean))];
+  return `<div class="slot">${selectField("Divisi", "division", opt("", "Pilih divisi") + names.map((n) => opt(n, n, x.division)).join(""), "required")}${field("Jabatan", "position", x.position, "text", 'required list="position" maxlength=80')}${field("Kuota", "quota", x.quota || 1, "number", "required min=1 max=10000")}${action("Hapus", "this.parentElement.remove()", "link")}</div>`;
 }
 function campaignForm(id) {
   if (!ownTerms().length) {
@@ -1003,7 +1024,7 @@ async function saveCampaign(f) {
   let x = formValues(f);
   x.slots = [...f.querySelectorAll(".slot")].map((el) =>
     Object.fromEntries(
-      [...el.querySelectorAll("input")].map((i) => [i.name, i.value]),
+      [...el.querySelectorAll("input, select")].map((i) => [i.name, i.value]),
     ),
   );
   x.stages = lines(x.stages);

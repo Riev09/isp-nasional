@@ -132,7 +132,8 @@ function recruitSection() {
   const cities = [...new Set(site.openings.map((o) => o.region))];
   return `<section class="public-inner recruit-section" id="recruitment">
     <div class="section-heading"><div><h2>Open Recruitment</h2><p>${cities.length ? cities.length + " regional sedang membuka pendaftaran." : "Pantau peluang kepengurusan dari regional ISP."}</p></div>${pb("Cek status pendaftaran", "publicPage(6)", "outlined")}</div>
-    <div class="recruit-filter"><label><span>Regional</span><select id="cityFilter" aria-label="Regional rekrutmen" onchange="listOpen()">${opt("", "Semua regional") + cities.map((i) => opt(i, regionName(i))).join("")}</select></label><label><span>Cari posisi atau divisi</span><input type="search" id="jobFilter" placeholder="Contoh: Edukasi, Media…" oninput="listOpen()"></label></div>
+    <div class="recruit-filter"><label><span>Regional</span><select id="cityFilter" aria-label="Regional rekrutmen" onchange="listOpen()">${opt("", "Semua regional") + cities.map((i) => opt(i, regionName(i))).join("")}</select></label><label><span>Cari posisi</span><input type="search" id="jobFilter" placeholder="Contoh: desainer, mentor…" oninput="listOpen()"></label></div>
+    <div class="division-filter" id="divisionFilter" role="group" aria-label="Divisi">${["Semua divisi", ...ispDivisions].map((name, i) => `<button type="button" aria-pressed="${!i}" onclick="pickDivision(${i - 1})">${name}</button>`).join("")}</div>
     <div id="openList" aria-live="polite"></div>
   </section>`;
 }
