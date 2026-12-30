@@ -737,3 +737,21 @@ dialog .news-text p { font-size: 15.500px; }
 .file-note { font-size: 14px; color: #0b6b58; overflow-wrap: anywhere; }
 .file-note:empty { display: none; }
 .file-note.bad { color: #a72132; }
+/* Formulir pendaftaran */
+.real .isp-public .apply-page { max-width: 760px; margin-inline: auto; padding-block: 34px 70px; }
+.isp-public .apply-page h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.12; letter-spacing: -0.035em; margin: 14px 0 6px; color: var(--navy); overflow-wrap: anywhere; }
+.apply-page .info { margin: 18px 0; }
+.apply-page .prose { white-space: pre-line; }
+.apply-page .form > * { min-width: 0; }
+.apply-page .form label { font-weight: 600; }
+.apply-page .form :is(input, select, textarea) { font-size: 16px; min-height: 48px; }
+.apply-page .form textarea { min-height: 110px; resize: vertical; }
+.apply-page .form input[type="file"] { padding: 10px; cursor: pointer; }
+.apply-page .form .check { display: flex; align-items: center; gap: 12px; font-weight: 400; }
+.apply-page .form .check input { width: 22px; height: 22px; min-height: 0; flex: none; }
+.apply-page .form .primary { min-height: 50px; font-size: 16px; justify-content: center; }
+.apply-page #issue { color: #a72132; margin: 0; }
+@media (max-width: 540px) { .apply-page .pair { grid-template-columns: minmax(0, 1fr); } }
+/* Pilihan bahasa */
+.real .isp-public .lang-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #b6ccd4; border-radius: 8px; background: #fff; color: var(--teal); font-weight: 700; padding: 10px 11px; min-height: 42px; }
+@media (max-width: 540px) { .real .isp-public .lang-btn { padding: 6px 7px; min-height: 36px; font-size: 12px; } .lang-btn svg { display: none; } }

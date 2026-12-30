@@ -75,13 +75,15 @@ async function attempt(fn) {
   try {
     await fn();
   } catch (e) {
-    if (box.open) {
+    // Pesan tampil di jendela yang terbuka, atau di formulir pendaftaran.
+    const place = box.open ? box : document.querySelector(".apply-page form");
+    if (place) {
       let msg = $("issue");
       if (!msg) {
         msg = document.createElement("p");
         msg.id = "issue";
         msg.role = "alert";
-        box.append(msg);
+        place.append(msg);
       }
       msg.textContent = e.message;
       msg.scrollIntoView({ block: "nearest" });
@@ -178,6 +180,7 @@ async function portal() {
       <div class="public-header-actions">
         ${pb("Cek status", "publicPage(6)", "nav-status")}
         ${pb(site.role ? "Dashboard IMS" : "Masuk pengurus", site.role ? "attempt(launchIMS)" : "loginIMS()", "login-link")}
+        ${langButton()}
         <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" onclick="togglePublicMenu(this)">${ic(10, 23)}</button>
       </div>
     </header>
@@ -300,6 +303,7 @@ async function route() {
   }
   if (!document.querySelector(".isp-public")) await portal();
   if (hash.startsWith("artikel/")) return showArticle(+hash.slice(8));
+  if (hash.startsWith("daftar/") && site.openings.some((c) => c.id === +hash.slice(7))) return showApply(+hash.slice(7));
   const k = +(Object.keys(publicRoutes).find((i) => publicRoutes[i] === hash) ?? 0);
   if (k === 3) {
     renderPublic(5);
@@ -398,9 +402,10 @@ const contacts = (m) =>
     "text",
     "required maxlength=160",
   );
+const isTouch = navigator.maxTouchPoints > 1;
 // Di HP dan tablet, berkas yang tidak cocok dengan saringan hanya tampak abu-abu tanpa penjelasan.
 // Karena itu semua berkas boleh dipilih di sana, lalu diperiksa dan dijelaskan di formulir.
-const fileFilter = (types) => (navigator.maxTouchPoints > 1 ? "" : `accept="${types}"`);
+const fileFilter = (types) => (isTouch ? "" : `accept="${types}"`);
 async function checkPDF(input, max) {
   const files = [...input.files],
     label = input.closest("label");
@@ -415,7 +420,7 @@ async function checkPDF(input, max) {
     note.textContent = text;
     if (bad) input.value = "";
   };
-  if (!files.length) return show(false, "");
+  if (!files.length) return show(false, input.required ? "Belum ada berkas terpilih." : "");
   if (files.length > max) return show(true, `Paling banyak ${max} berkas. Pilih lagi.`);
   for (const f of files) {
     if (f.size > 3e6) return show(true, `${f.name} berukuran ${(f.size / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} MB. Batasnya 3 MB.`);
@@ -429,12 +434,20 @@ async function checkPDF(input, max) {
   }
   show(false, "Terpilih: " + files.map((f) => f.name).join(", "));
 }
+// Halaman sendiri, bukan jendela melayang, supaya pemilih berkas di HP dan tablet terbuka seperti biasa.
 function applyForm(id) {
+  setHash("daftar/" + id);
+  showApply(id);
+}
+function showApply(id) {
   const c = site.openings.find((c) => c.id === id),
     preferred = c.slots.find((x) => x.division === openDivision);
-  wideModal(
-    esc(c.title),
-    `<p class="hold">Versi simulasi. Isian tidak dikirim atau disimpan, jadi jangan masukkan data asli.</p><p>ISP ${esc(regionName(c.region))} · ${spanHTML(c)} WIB</p><div class="pair info"><div><b>Persyaratan</b><div class="prose">${esc(c.requirements)}</div></div><div><b>Jadwal seleksi</b>${listHTML(c.stages)}</div></div>` +
+  publicView = -1;
+  peta?.stop();
+  markPublicNav(5);
+  document.title = c.title + " · Investor Saham Pemula";
+  $("landing").innerHTML = `<section class="public-inner apply-page">${pb("← Open Recruitment", "showRecruitment()", "text-action")}<h1>${esc(c.title)}</h1>${
+    `<p class="hold">Versi simulasi. Isian tidak dikirim atau disimpan, jadi jangan masukkan data asli.</p><p>ISP ${esc(regionName(c.region))} · ${spanHTML(c)} WIB</p><div class="pair info"><div><b>Persyaratan</b><div class="prose">${esc(c.requirements)}</div></div><div><b>Jadwal seleksi</b>${listHTML(c.stages.map((s) => s.replace(/\d{4}-\d{2}-\d{2}/g, humanDate)))}</div></div>` +
       form(
         `<input type="hidden" name="campaign" value="${id}">` +
           selectField(
@@ -470,11 +483,13 @@ function applyForm(id) {
             "file",
             'multiple onchange="checkPDF(this,3)" ' + fileFilter(".pdf,application/pdf"),
           ) +
+          (isTouch ? `<small>Di HP atau tablet, tekan tombol pilih berkas, lalu Files atau Pilih File untuk membuka berkas di perangkat. CV berupa foto atau Word perlu disimpan sebagai PDF dulu.</small>` : "") +
           `<label class="check"><input type="checkbox" name="consent" value="yes" required>Saya setuju data digunakan untuk seleksi dan pendataan pengurus ISP jika bergabung.</label>`,
         "sendApplication",
         "Coba kirim (simulasi)",
-      ),
-  );
+      )
+  }</section>`;
+  scrollTo(0, 0);
 }
 function dash(k) {
   if (!ims.role) return loginIMS();

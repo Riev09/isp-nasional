@@ -25,7 +25,7 @@ function petaHTML() {
     .sort((a, b) => a.own - b.own);
   return `<div class="peta" id="peta">
     <div class="peta-bar"><div class="peta-chips" role="group" aria-label="Pilih wilayah peta">${Object.keys(petaWilayah)
-      .map((w, i) => `<button type="button" aria-pressed="${!i}" onclick="peta.pick(this.textContent)">${esc(w)}</button>`)
+      .map((w, i) => `<button type="button" aria-pressed="${!i}" data-w="${esc(w)}" onclick="peta.pick(this.dataset.w)">${esc(w)}</button>`)
       .join("")}</div><button type="button" id="petaPause" onclick="peta.toggle()">Jeda animasi</button></div>
     <div class="peta-view"><svg id="petaSvg" viewBox="0 0 950 372" role="img" aria-label="Peta Indonesia dengan ${petaKota.length} titik lokasi ISP. Daftar kotanya ada di halaman Regional dan Tentang.">
       <path class="p-near" d="${petaTetangga}"/><path class="p-land" pathLength="1" d="${petaDarat}"/>
@@ -123,7 +123,7 @@ function petaMulai() {
     tick(begin);
   };
   const press = (w) =>
-    root.querySelectorAll(".peta-chips button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === w));
+    root.querySelectorAll(".peta-chips button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.w === w));
   const mark = (list) => {
     target = list ? new Set(list) : null;
     svg.querySelectorAll(".p-dot").forEach((g) => g.classList.toggle("off", !!target && !target.has(g.dataset.city)));
